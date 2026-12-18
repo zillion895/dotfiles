@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Keep exactly one output enabled for the cage TTY session.
+#
+# Default policy:
+#   - use a connected DisplayPort output (DP-*) if there is one
+#   - otherwise use the internal panel (eDP-*)
+#   - HDMI is only used if neither a DP-* nor an eDP-* output is present
+#   - outputs stay at scale 1 so text is rendered crisply (cage does not
+#     advertise the fractional-scale protocol); tty-cage-session compensates
+#     with a larger font on eDP
+#
+# Environment overrides:
+#   TTY_MONITOR=DP-2|eDP-1|...   force a specific output
+#   TTY_SCALE=1.6                force a specific scale
+#   WLR_RANDR=/path/to/wlr-randr use a different wlr-randr binary
+set -euo pipefail
+
+wlr="${WLR_RANDR:-$HOME/.local/bin/wlr-randr}"
+if [[ ! -x "$wlr" ]]; then
+    wlr="$(command -v wlr-randr || true)"
+fi
+if [[ -z "$wlr" || ! -x "$wlr" ]]; then
+    echo "tty-monitor: wlr-randr not found" >&2
+    exit 127
+fi
+
+dry=()
+if [[ "${1:-}" == "--dry-run" ]]; then
+    dry+=(--dryrun)
+elif [[ $# -gt 0 ]]; then
+    echo "usage: tty-monitor [--dry-run]" >&2
+    exit 2
+fi
+
+json="$("$wlr" --json)"
+mapfile -t info < <(printf '%s' "$json" | python3 -c '
+import json, os, sys
+
+try:
+    outputs = json.load(sys.stdin)
+except Exception as exc:
+    sys.exit(f"invalid wlr-randr JSON: {exc}")
+
+if not outputs:
+    sys.exit("no connected outputs")
+
+names = [o["name"] for o in outputs]
+forced = os.environ.get("TTY_MONITOR", "").strip()
+if forced:
+    if forced not in names:
+        sys.exit(f"TTY_MONITOR={forced!r} is not a connected output ({", ".join(names)})")
+    chosen = forced
+else:
+    dp = [o for o in outputs if o["name"].startswith("DP-")]
+    edp = [o for o in outputs if o["name"].startswith("eDP-")]
+    # HDMI is deliberately lower priority: with the internal panel present,
+    # an HDMI-only dock should keep the laptop display instead.
+    candidates = dp or edp or [o for o in outputs if o["name"].startswith("HDMI-")]
+    if not candidates:
+        sys.exit("no usable output connected")
+    def area(o):
+        size = o.get("physical_size") or {}
+        return (size.get("width") or 0) * (size.get("height") or 0)
+    chosen = max(candidates, key=area)["name"]
+
+scale = os.environ.get("TTY_SCALE", "").strip() or "1"
+
+print(chosen)
+print(scale)
+for name in names:
+    print(name)
+')
+chosen="${info[0]}"
+scale="${info[1]}"
+names=("${info[@]:2}")
+
+args=()
+disabled=()
+for name in "${names[@]}"; do
+    if [[ "$name" == "$chosen" ]]; then
+        args+=(--output "$name" --on --scale "$scale")
+    else
+        args+=(--output "$name" --off)
+        disabled+=("$name")
+    fi
+done
+
+"$wlr" "${dry[@]}" "${args[@]}"
+
+if [[ ${#dry[@]} -eq 0 ]]; then
+    echo "tty-monitor: enabled $chosen (scale $scale); disabled ${disabled[*]:-none}" >&2
+fi
+printf '%s\n' "$chosen"

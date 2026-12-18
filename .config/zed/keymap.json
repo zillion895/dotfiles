@@ -1,0 +1,1025 @@
+// ═══════════════════════════════════════════════════════════════════════════
+//  BEGINNER CHEAT SHEET — Zed + Vim (Colemak)
+//  Leader = Space. Press Space, pause, and Zed shows what can follow.
+//  Open this file any time with:  Space h h
+// ═══════════════════════════════════════════════════════════════════════════
+//
+//  MODES
+//    u            start typing at the cursor (insert)   [vim: i]
+//    a            start typing after the cursor         [vim: a]
+//    Esc or zm    stop typing, back to normal mode      [vim: Esc]
+//    v / V        select characters / whole lines
+//    Ctrl+V       select a rectangle (block)
+//
+//  MOVING (Colemak: arrows are h n e i)
+//    h n e i      left · down · up · right              [vim: h j k l]
+//    w / b        next / previous word
+//    j / J        end of word / end of WORD
+//    0 / $        start / end of line
+//    g g / G      top / bottom of file
+//    k / m        next / previous search match
+//    Ctrl+D / Ctrl+U   half page down / up
+//    Ctrl+O       jump back to where you were
+//
+//  MARKS  (bookmark a spot, jump straight back)
+//    ; a          set mark a        (; used to repeat f/t — no longer used)
+//    ' a          jump to the exact spot (was linewise; ` a also works)
+//    ' '          back to the last jump position
+//
+//  EDITING
+//    u / U        insert before / at start of line      [vim: i / I]
+//    o / O        open a new line below / above
+//    d w  d d     delete word / line
+//    c w  c c     change word / line
+//    y y  p  P    copy line · paste after / before
+//    x  r         delete char · replace char
+//    l / L        undo / redo                           [vim: u / Ctrl+r]
+//    > >  < <     indent / outdent line
+//    g c c        comment / uncomment line
+//    /            type, Enter, then k / m to jump between matches
+//    N / E        move line down / up  (insert: Alt+n / Alt+e)
+//
+//  STOCK VIM STILL LIVE
+//    w / b        next / previous word      0 / $   start / end of line
+//    g g / G      top / bottom of file      %       matching bracket
+//    d d / y y    delete / copy line        .       repeat last change
+//    q a / @ a    record / replay macro     M       middle of screen
+//    Ctrl+D / Ctrl+U  half page down / up   z z     centre screen
+//
+//  TEXT OBJECTS (use after d / c / y / v)
+//    u = inner, a = around:   d u w  (inner word)    c u (  (inside parens)
+//                             v a "  (around quotes)  y u }  (inside braces)
+//
+//  MULTIPLE CURSORS
+//    Zed cannot leave a cursor behind while you move — moving moves every
+//    cursor. For arbitrary spots use Alt+click, then edit as normal.
+//    Space m n / e    add cursor below / above
+//    Space m k / K    add cursor at next / previous occurrence
+//    Space m j        add cursor at every occurrence
+//    Space m s        one cursor per line of the selection
+//    Space m a        line the cursors up in one column
+//    Space m d        duplicate the selection at every cursor
+//    Space m r / R    make the next / previous cursor primary
+//    Space m p        drop all but the newest cursor
+//    Space m o        open every cursor in a multibuffer
+//    Space m c        show cursor names
+//    g l / g L        next / previous occurrence (Zed default)
+//    g a  g >  g <    all · skip to next · skip to previous (Zed default)
+//
+//  TABS AND SPLIT PANES
+//    H / I        previous / next tab
+//    Ctrl+H N E I go to pane left / down / up / right
+//    Space w v    split side by side    Space w s   split stacked
+//    Space w d    close pane            Space w m   zoom pane
+//    Space b d    close tab             Space b b   last tab
+//    Space <tab> ] / [   next / previous tab
+//
+//  MOST-USED LEADER (Space) SHORTCUTS
+//    Space Space      find a file
+//    Space ,          switch open tabs
+//    Space /          search the whole project
+//    Space :          command palette (any Zed command)
+//    Space e          file explorer
+//    Space f o        open a file…          Space f shift-o  open a folder…
+//    Space f n        new file
+//    Space f s        save file             Space f shift-s  save as
+//    Space f l        go to line            Space f p        recent projects
+//    Space f t        toggle terminal       Space f shift-t  new terminal
+//    Space s g        project search        Space s s   symbols in file
+//    Space c a        code actions          Space c r   rename symbol
+//    Space c f        format file           Space c o   organize imports
+//    Space g g        git panel             Space g b   inline git blame
+//    Space d d        debug panel           Space d b   toggle breakpoint
+//    Space d s/c/o/i/u/p/r   start/continue/step-over/into/out/pause/rerun
+//    Space m n / e    add cursor below / above
+//    Space m k / K    add cursor at next / previous occurrence
+//    Space m j        add cursor at all occurrences
+//    Space u z        zen mode              Space q q   quit Zed
+//    Space h h        this cheat sheet      Space s k   search all keybindings
+//
+//  PANELS: the panel shortcuts are toggles now. Space e closes the explorer
+//  when it is focused; the same is true of Space s s, Space g g and Space d d.
+//  Inside a side panel, press q (or Esc) to hide the dock.
+//
+//  Nothing here is magic: every entry below is one binding. Edit freely.
+//  VSCode/Zed's stock Ctrl/Alt shortcuts are both disabled and removed from
+//  the File/Edit/Selection/View/Go/Run menus (see the `unbind` blocks at the
+//  bottom). Unbinding is action-specific, so vim actions on the same chord
+//  survive — e.g. Ctrl+D stops being "select next occurrence" but still
+//  scrolls half a page down. Later entries override earlier ones; open this
+//  file from Zed with "zed: open keymap file" (Space h h).
+// ═══════════════════════════════════════════════════════════════════════════
+
+[
+  // ── Motions: h n e i = left down up right (normal + visual + operator) ─────
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "h": "vim::Left",
+      "n": "vim::Down",
+      "e": "vim::Up",
+      "i": "vim::Right",
+
+      // j = end of word (was e); J = end of WORD (was E);
+      // k = next match (was n); N = previous match
+      "j": "vim::NextWordEnd",
+      "shift-j": ["vim::NextWordEnd", { "ignore_punctuation": true }],
+      "k": "vim::MoveToNextMatch",
+      "m": "vim::MoveToPreviousMatch"
+    }
+  },
+
+  // ── Normal mode only ───────────────────────────────────────────────────────
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      // u / U = insert / insert at line start (was i / I)
+      "u": "vim::InsertBefore",
+      "shift-u": "vim::InsertFirstNonWhitespace",
+
+      // l / L = undo / redo (was u / ctrl-r)
+      "l": "vim::Undo",
+      "shift-l": "vim::Redo",
+
+      // H / I = previous / next buffer (LazyVim's H / L)
+      "shift-h": "pane::ActivatePreviousItem",
+      "shift-i": "pane::ActivateNextItem"
+    }
+  },
+
+  // ── Marks: ; sets a mark, ' jumps to the exact spot ────────────────────────
+  // ; used to repeat f/t, which we don't use, so it becomes the mark prefix.
+  // ' is remapped to exact (line: false) instead of linewise.
+  // ' stays linewise in Visual/Operator so vi' and ci' text objects keep working.
+  {
+    "context": "(vim_mode == normal || vim_mode == visual) && !menu",
+    "bindings": {
+      ";": "vim::PushMark"
+    }
+  },
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "'": ["vim::PushJump", { "line": false }]
+    }
+  },
+
+  // ── Text objects: u = "inner" (duw, vup, cu"), a = "around" ────────────────
+  {
+    "context": "vim_mode == visual || vim_mode == operator",
+    "bindings": {
+      "u": ["vim::PushObject", { "around": false }]
+    }
+  },
+
+  // ── Window navigation: ctrl-h / ctrl-n / ctrl-e / ctrl-i ───────────────────
+  // left / down / up / right, same as nvim. Plain o / O stay vim's
+  // insert-line-below/above, and ctrl-o stays "jump back".
+  // (ctrl-i replaces vim's jump-forward; Zed can tell it from Tab.)
+  {
+    "context": "(vim_mode == normal || vim_mode == visual) && !menu",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-n": "workspace::ActivatePaneDown",
+      "ctrl-e": "workspace::ActivatePaneUp",
+      "ctrl-i": "workspace::ActivatePaneRight"
+    }
+  },
+
+  // ── Move lines: S-n / S-e (nvim) = N / E here; Alt in insert ──────────────
+  // Kept out of Insert mode so capital N/E still type normally.
+  {
+    "context": "(vim_mode == normal || vim_mode == visual) && !menu",
+    "bindings": {
+      "N": "editor::MoveLineDown",
+      "E": "editor::MoveLineUp"
+    }
+  },
+
+  // ── Insert mode ────────────────────────────────────────────────────────────
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      // Type "zm" quickly to get back to Normal mode (nvim: map("i", "zm", ...))
+      "z m": "vim::NormalBefore",
+
+      // Insert-mode line moves, same as nvim's alt-n / alt-e
+      "alt-n": "editor::MoveLineDown",
+      "alt-e": "editor::MoveLineUp",
+
+      // <S-CR> = right arrow, as in nvim's init.lua
+      "shift-enter": "editor::MoveRight"
+    }
+  },
+
+  // ── Search bar: Esc always dismisses, including the replace field ──────────
+  // Zed's bar is a top toolbar row (not movable via settings). Esc is the
+  // close action; it also restores the cursor like cancelling in vim.
+  {
+    "context": "BufferSearchBar",
+    "bindings": {
+      "escape": "buffer_search::Dismiss"
+    }
+  },
+  {
+    "context": "BufferSearchBar && in_replace > Editor",
+    "bindings": {
+      "escape": "buffer_search::Dismiss"
+    }
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  LEADER — <Space>, mirroring LazyVim's default groups
+  // ══════════════════════════════════════════════════════════════════════════
+
+  {
+    "context": "(vim_mode == normal || vim_mode == visual) && !menu",
+    "bindings": {
+      // <leader><space> find file · <leader>, buffers · <leader>/ grep
+      // <leader>: command history · <leader>e explorer
+      "space space": "file_finder::Toggle",
+      "space ,": "tab_switcher::Toggle",
+      "space /": "project_search::ToggleFocus",
+      "space :": "command_palette::Toggle",
+      "space e": "project_panel::ToggleFocus",
+      "space shift-e": "project_panel::ToggleFocus",
+
+      // f — file / find
+      "space f f": "file_finder::Toggle",
+      "space f shift-f": "file_finder::Toggle",
+      "space f g": "file_finder::Toggle",
+      // Open a single file (works even outside a project) / open a folder.
+      "space f o": "workspace::OpenFiles",
+      "space f shift-o": "workspace::Open",
+      "space f b": "tab_switcher::Toggle",
+      "space f shift-b": "tab_switcher::ToggleAll",
+      "space f r": "file_finder::Toggle",
+      "space f shift-r": "file_finder::Toggle",
+      "space f n": "workspace::NewFile",
+      "space f e": "project_panel::ToggleFocus",
+      "space f shift-e": "project_panel::ToggleFocus",
+      "space f p": "projects::OpenRecent",
+      // t toggles the terminal panel; shift-t opens a fresh terminal.
+      "space f t": "terminal_panel::Toggle",
+      "space f shift-t": "workspace::NewTerminal",
+      "space f s": "workspace::Save",
+      "space f shift-s": "workspace::SaveAs",
+      "space f shift-a": "workspace::SaveAll",
+      "space f l": "go_to_line::Toggle",
+
+      // b — buffers
+      "space `": "pane::ActivateLastItem",
+      "space b b": "pane::ActivateLastItem",
+      "space b d": "pane::CloseActiveItem",
+      "space b shift-d": "pane::CloseAllItems",
+      "space b o": "pane::CloseOtherItems",
+      "space b i": "pane::CloseCleanItems",
+      "space b l": "pane::CloseItemsToTheLeft",
+      "space b r": "pane::CloseItemsToTheRight",
+      "space b p": "pane::TogglePinTab",
+      "space b shift-p": "pane::UnpinAllTabs",
+      "space b j": "tab_switcher::Toggle",
+      "space b u": "pane::ReopenClosedItem",
+
+      // <leader><tab> — tabs
+      "space tab tab": "workspace::NewFile",
+      "space tab d": "pane::CloseActiveItem",
+      "space tab o": "pane::CloseOtherItems",
+      "space tab ]": "pane::ActivateNextItem",
+      "space tab [": "pane::ActivatePreviousItem",
+      "space tab f": ["pane::ActivateItem", 0],
+      "space tab l": "pane::ActivateLastItem",
+
+      // s — search / symbols
+      "space s g": "project_search::ToggleFocus",
+      "space s shift-g": "project_search::ToggleFocus",
+      "space s w": "pane::DeploySearch",
+      "space s shift-w": "pane::DeploySearch",
+      "space s s": "outline_panel::ToggleFocus",
+      "space s shift-s": "project_symbols::Toggle",
+      "space s b": "buffer_search::Deploy",
+      "space s d": "diagnostics::Deploy",
+      "space s shift-d": "diagnostics::DeployCurrentFile",
+      "space s c": "command_palette::Toggle",
+      "space s shift-c": "command_palette::Toggle",
+      "space s r": "buffer_search::DeployReplace",
+      "space s shift-r": "workspace::ReopenLastPicker",
+      "space s l": "diagnostics::Deploy",
+      "space s q": "diagnostics::Deploy",
+      "space s k": "zed::OpenKeymap",
+
+      // c — code
+      "space c a": "editor::ToggleCodeActions",
+      "space c shift-a": "editor::ToggleCodeActions",
+      "space c r": "editor::Rename",
+      "space c f": "editor::Format",
+      "space c shift-f": "editor::Format",
+      "space c d": "diagnostics::DeployCurrentFile",
+      "space c o": "editor::OrganizeImports",
+      "space c s": "outline_panel::ToggleFocus",
+      "space c shift-s": "editor::FindAllReferences",
+      "space c m": "zed::Extensions",
+      "space c shift-c": "editor::ToggleCodeLens",
+      "space c z": "editor::Fold",
+      "space c shift-z": "editor::UnfoldLines",
+      // J is now "end of WORD"; join lines lives here.
+      "space c j": "vim::JoinLines",
+
+      // d — debugger (the VSCode F-keys are unbound below)
+      "space d d": "debug_panel::ToggleFocus",
+      "space d s": "debugger::Start",
+      "space d c": "debugger::Continue",
+      "space d o": "debugger::StepOver",
+      "space d i": "debugger::StepInto",
+      "space d u": "debugger::StepOut",
+      "space d p": "debugger::Pause",
+      "space d shift-p": "debugger::Stop",
+      "space d r": "debugger::RerunSession",
+      "space d b": "editor::ToggleBreakpoint",
+
+      // m — multiple cursors (replaces VSCode's shift-alt / ctrl-shift-l / ctrl-d)
+      // n/e are down/up in this Colemak layout, so they add below/above.
+      // Zed cannot leave a cursor behind while you move (all cursors move
+      // together); for arbitrary spots use Alt+click, then edit as normal.
+      "space m n": ["editor::AddSelectionBelow", { "skip_soft_wrap": true }],
+      "space m e": ["editor::AddSelectionAbove", { "skip_soft_wrap": true }],
+      // k/K are the search keys, so they add the next/previous occurrence.
+      "space m k": ["editor::SelectNext", { "replace_newest": false }],
+      "space m shift-k": ["editor::SelectPrevious", { "replace_newest": false }],
+      "space m j": "editor::SelectAllMatches",
+      // Turn a visual selection into one cursor per line.
+      "space m s": "editor::SplitSelectionIntoLines",
+      // Line the cursors up in a single column (useful after mixed indents).
+      "space m a": "editor::AlignSelections",
+      // Duplicate the current line/selection at every cursor.
+      "space m d": "editor::DuplicateSelection",
+      // Change which cursor is primary without losing the others.
+      "space m r": "editor::RotateSelectionsForward",
+      "space m shift-r": "editor::RotateSelectionsBackward",
+      // Drop every cursor except the newest one.
+      "space m p": "vim::HelixKeepNewestSelection",
+      // Edit each cursor's line in a multibuffer.
+      "space m o": "editor::OpenSelectionsInMultibuffer",
+      // Show a name next to each cursor (debugging).
+      "space m c": "editor::DisplayCursorNames",
+
+      // g — git
+      "space g g": "git_panel::ToggleFocus",
+      "space g shift-g": "git_panel::ToggleFocus",
+      "space g d": "git_panel::ToggleFocus",
+      "space g shift-d": "git_panel::ToggleFocus",
+      "space g s": "git_panel::ToggleFocus",
+      "space g b": "editor::ToggleGitBlameInline",
+      "space g shift-b": "editor::OpenPermalinkToLine",
+      "space g shift-y": "editor::CopyPermalinkToLine",
+      "space g h s": "git::StageAndNext",
+      "space g h u": "git::UnstageAndNext",
+      "space g h r": "git::Restore",
+      "space g h p": "editor::ToggleSelectedDiffHunks",
+
+      // w — windows
+      "space -": "pane::SplitDown",
+      "space |": "pane::SplitRight",
+      "space w v": "pane::SplitRight",
+      "space w s": "pane::SplitDown",
+      "space w h": "workspace::ActivatePaneLeft",
+      "space w n": "workspace::ActivatePaneDown",
+      "space w e": "workspace::ActivatePaneUp",
+      "space w i": "workspace::ActivatePaneRight",
+      "space w j": "workspace::ActivatePaneDown",
+      "space w k": "workspace::ActivatePaneUp",
+      "space w l": "workspace::ActivatePaneRight",
+      "space w d": "pane::CloseActiveItem",
+      "space w q": "pane::CloseActiveItem",
+      "space w m": "workspace::ToggleZoom",
+      "space w =": "workspace::ResetPaneSizes",
+
+      // q — quit / window
+      "space q q": "workspace::CloseWindow",
+      "space q n": "workspace::NewWindow",
+
+      // u — UI toggles
+      // docks: b = left, shift-b = right, j = bottom, shift-d = all
+      "space u b": "workspace::ToggleLeftDock",
+      "space u shift-b": "workspace::ToggleRightDock",
+      "space u j": "workspace::ToggleBottomDock",
+      "space u shift-d": "workspace::ToggleAllDocks",
+      "space u l": "editor::ToggleLineNumbers",
+      "space u shift-l": "editor::ToggleRelativeLineNumbers",
+      "space u w": "editor::ToggleSoftWrap",
+      "space u d": "editor::ToggleInlineDiagnostics",
+      "space u h": "editor::ToggleInlayHints",
+      "space u g": "editor::ToggleIndentGuides",
+      "space u z": "workspace::ToggleCenteredLayout",
+      "space u shift-z": "workspace::ToggleZoom",
+      "space u shift-c": "theme_selector::Toggle",
+      "space u shift-a": "editor::ToggleTabBar",
+      "space u ,": "zed::OpenSettingsFile",
+      "space u +": "zed::IncreaseBufferFontSize",
+      "space u -": "zed::DecreaseBufferFontSize",
+      "space u 0": "zed::ResetBufferFontSize",
+
+      // x — diagnostics panel
+      "space x x": "diagnostics::Deploy",
+      "space x shift-x": "diagnostics::DeployCurrentFile",
+      "space x l": "diagnostics::Deploy",
+      "space x q": "diagnostics::Deploy",
+
+      // l — plugin manager (Lazy.nvim equivalent)
+      "space l": "zed::Extensions",
+
+      // h / ? — open this cheat-sheet file (Space s k = searchable keymap editor)
+      "space h h": "zed::OpenKeymapFile",
+      "space ?": "zed::OpenKeymapFile"
+    }
+  },
+
+  // ── Leader keys while a dock panel has focus (same chords as above) ────────
+  {
+    "context": "(ProjectPanel || OutlinePanel) && not_editing",
+    "bindings": {
+      "space u b": "workspace::ToggleLeftDock",
+      "space u shift-b": "workspace::ToggleRightDock",
+      "space u j": "workspace::ToggleBottomDock",
+      "space u shift-d": "workspace::ToggleAllDocks",
+      "space space": "file_finder::Toggle",
+      "space /": "project_search::ToggleFocus",
+      "space e": "project_panel::ToggleFocus",
+      "space shift-e": "project_panel::ToggleFocus",
+      "space f f": "file_finder::Toggle",
+      "space f o": "workspace::OpenFiles",
+      "space f shift-o": "workspace::Open",
+      "space f n": "workspace::NewFile",
+      "space f t": "terminal_panel::Toggle",
+      "space g g": "git_panel::ToggleFocus",
+      "space s g": "project_search::ToggleFocus",
+      "space s s": "outline_panel::ToggleFocus",
+      "space d d": "debug_panel::ToggleFocus",
+      "space s k": "zed::OpenKeymap",
+      "space ?": "zed::OpenKeymapFile",
+      "space q q": "workspace::CloseWindow"
+    }
+  },
+  {
+    "context": "GitPanel && (ChangesList || HistoryList)",
+    "bindings": {
+      "space u b": "workspace::ToggleLeftDock",
+      "space u shift-b": "workspace::ToggleRightDock",
+      "space u j": "workspace::ToggleBottomDock",
+      "space u shift-d": "workspace::ToggleAllDocks",
+      "space space": "file_finder::Toggle",
+      "space /": "project_search::ToggleFocus",
+      "space e": "project_panel::ToggleFocus",
+      "space shift-e": "project_panel::ToggleFocus",
+      "space f f": "file_finder::Toggle",
+      "space f o": "workspace::OpenFiles",
+      "space f shift-o": "workspace::Open",
+      "space f n": "workspace::NewFile",
+      "space f t": "terminal_panel::Toggle",
+      "space g g": "git_panel::ToggleFocus",
+      "space s g": "project_search::ToggleFocus",
+      "space s s": "outline_panel::ToggleFocus",
+      "space d d": "debug_panel::ToggleFocus",
+      "space s k": "zed::OpenKeymap",
+      "space ?": "zed::OpenKeymapFile",
+      "space q q": "workspace::CloseWindow"
+    }
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  PANEL NAVIGATION (COLEMAK)
+  //  Zed's vim keymap binds j/k/h/l in the dock lists, but on Colemak those
+  //  physical keys type n/e/h/i. These mirror the editor motions: n = down,
+  //  e = up, h = collapse/left, i = expand/right. Plain j/k/h/l keep working
+  //  too, for QWERTY fingers.
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "n": "vim::MenuSelectNext",
+      "e": "vim::MenuSelectPrevious",
+      "i": "project_panel::ExpandSelectedEntry",
+      // q hides the dock, like nvim's :q in a quickfix/help window.
+      "q": "workspace::CloseActiveDock"
+    }
+  },
+  {
+    "context": "OutlinePanel && not_editing",
+    "bindings": {
+      "n": "vim::MenuSelectNext",
+      "e": "vim::MenuSelectPrevious",
+      "i": "outline_panel::ExpandSelectedEntry",
+      "q": "workspace::CloseActiveDock"
+    }
+  },
+  {
+    "context": "GitPanel && (ChangesList || HistoryList) && !GitBranchSelector && !GitRepositorySelector",
+    "bindings": {
+      "n": "menu::SelectNext",
+      "e": "menu::SelectPrevious",
+      "q": "workspace::CloseActiveDock"
+    }
+  },
+  {
+    "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    "bindings": {
+      "i": "git_panel::ExpandSelectedEntry"
+    }
+  },
+  {
+    // Keep q usable in the debug panel, but never steal it from the debug
+    // console (which is an editor and must receive literal characters).
+    "context": "DebugPanel && !DebugConsole",
+    "bindings": {
+      "q": "workspace::CloseActiveDock"
+    }
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  REMOVE VSCode/Zed DEFAULT SHORTCUTS (and their menu hints)
+  //
+  //  `null` only makes a key a no-op; it does not remove the action's
+  //  shortcut, so File/Edit/Selection/View/Go/Run still print Ctrl+... next
+  //  to every item. The `unbind` blocks below remove the action binding
+  //  itself, which is what clears those menu labels.
+  //
+  //  Unbinding is action-specific: unbinding editor::SelectNext from Ctrl+D
+  //  leaves vim's Ctrl+D half-page-down intact. That also means the vim/leader
+  //  replacements defined above (different chords) are unaffected.
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    // Bindings that have no context predicate at all.
+    "context": "",
+    "unbind": {
+      "ctrl-q": "zed::Quit",
+      "ctrl-o": "workspace::OpenFiles",
+      "ctrl-k ctrl-o": "workspace::Open",
+      "ctrl-shift-w": "workspace::CloseWindow",
+      "ctrl-,": "zed::OpenSettings",
+      "ctrl-+": "zed::IncreaseBufferFontSize",
+      "ctrl-=": "zed::IncreaseBufferFontSize",
+      "ctrl--": "zed::DecreaseBufferFontSize",
+      "ctrl-0": "zed::ResetBufferFontSize",
+      "f4": "debugger::Start"
+    }
+  },
+  {
+    "context": "Workspace",
+    "unbind": {
+      "ctrl-s": "workspace::Save",
+      "ctrl-shift-s": "workspace::SaveAs",
+      "ctrl-alt-s": "workspace::SaveAll",
+      "ctrl-n": "workspace::NewFile",
+      "ctrl-shift-n": "workspace::NewWindow",
+      "ctrl-r": "projects::OpenRecent",
+      "alt-open": "projects::OpenRecent",
+      "alt-ctrl-o": "projects::OpenRecent",
+      "ctrl-p": "file_finder::Toggle",
+      "ctrl-e": "file_finder::Toggle",
+      "ctrl-shift-p": "command_palette::Toggle",
+      "f1": "command_palette::Toggle",
+      "ctrl-shift-f": "pane::DeploySearch",
+      "ctrl-shift-h": "pane::DeploySearch",
+      "ctrl-shift-e": "project_panel::ToggleFocus",
+      "ctrl-shift-b": "outline_panel::ToggleFocus",
+      "ctrl-shift-g": "git_panel::ToggleFocus",
+      "ctrl-shift-d": "debug_panel::ToggleFocus",
+      "ctrl-shift-m": "diagnostics::Deploy",
+      "ctrl-shift-x": "zed::Extensions",
+      "ctrl-shift-t": "pane::ReopenClosedItem",
+      "ctrl-f4": "pane::CloseActiveItem",
+      "ctrl-w": "pane::CloseActiveItem",
+      "ctrl-tab": "tab_switcher::Toggle",
+      "ctrl-shift-tab": "tab_switcher::Toggle",
+      "ctrl-t": "project_symbols::Toggle",
+      "ctrl-b": "workspace::ToggleLeftDock",
+      "ctrl-alt-b": "workspace::ToggleRightDock",
+      "ctrl-j": "workspace::ToggleBottomDock",
+      "ctrl-alt-y": "workspace::ToggleAllDocks",
+      "ctrl-alt-w": "workspace::CloseActiveDock",
+      "ctrl-alt-0": "workspace::ResetActiveDockSize",
+      "ctrl-alt--": "workspace::DecreaseActiveDockSize",
+      "ctrl-alt-=": "workspace::IncreaseActiveDockSize",
+      "ctrl-alt-)": "workspace::ResetOpenDocksSize",
+      "ctrl-alt-_": "workspace::DecreaseOpenDocksSize",
+      "ctrl-alt-+": "workspace::IncreaseOpenDocksSize",
+      "ctrl-alt-j": "multi_workspace::ToggleWorkspaceSidebar",
+      "ctrl-alt-;": "multi_workspace::FocusWorkspaceSidebar",
+      "ctrl-f6": "workspace::FocusNextPart",
+      "ctrl-~": "workspace::NewTerminal",
+      "alt-1": ["workspace::ActivatePane", 0],
+      "alt-2": ["workspace::ActivatePane", 1],
+      "alt-3": ["workspace::ActivatePane", 2],
+      "alt-4": ["workspace::ActivatePane", 3],
+      "alt-5": ["workspace::ActivatePane", 4],
+      "alt-6": ["workspace::ActivatePane", 5],
+      "alt-7": ["workspace::ActivatePane", 6],
+      "alt-8": ["workspace::ActivatePane", 7],
+      "alt-9": ["workspace::ActivatePane", 8],
+      "ctrl-shift-r": "task::Rerun",
+      "ctrl-alt-r": "task::Rerun",
+      "alt-t": "task::Rerun",
+      "alt-shift-t": "task::Spawn",
+      "alt-shift-r": "task::Spawn"
+    }
+  },
+  {
+    // f5/f6/f10/f11 each have more than one action; split them so each
+    // unbind object has one target per chord.
+    "context": "Workspace",
+    "unbind": {
+      "f6": "workspace::FocusNextPart",
+      "f7": "debugger::StepOver",
+      "shift-f5": "debugger::Stop",
+      "ctrl-shift-f5": "debugger::RerunSession",
+      "shift-f11": "debugger::StepOut",
+      "ctrl-f11": "debugger::StepInto"
+    }
+  },
+  { "context": "Workspace", "unbind": { "f6": "debugger::Pause" } },
+  { "context": "Workspace", "unbind": { "f5": "debugger::Rerun" } },
+  { "context": "Workspace", "unbind": { "f5": "debugger::Continue" } },
+  { "context": "Workspace", "unbind": { "f10": ["app_menu::OpenApplicationMenu", "Zed"] } },
+  { "context": "Workspace", "unbind": { "f10": "debugger::StepOver" } },
+  // Keep F11 fullscreen; only remove its debugger meaning.
+  { "context": "Workspace", "unbind": { "f11": "debugger::StepInto" } },
+  {
+    "context": "Pane",
+    "unbind": {
+      "ctrl-alt--": "pane::GoBack",
+      "ctrl-alt-_": "pane::GoForward",
+      "ctrl-shift-f": "project_search::ToggleFocus",
+      "f3": "search::SelectNextMatch",
+      "shift-f3": "search::SelectPreviousMatch",
+      "ctrl-f4": "pane::CloseActiveItem",
+      "ctrl-w": "pane::CloseActiveItem",
+      "alt-1": ["pane::ActivateItem", 0],
+      "alt-2": ["pane::ActivateItem", 1],
+      "alt-3": ["pane::ActivateItem", 2],
+      "alt-4": ["pane::ActivateItem", 3],
+      "alt-5": ["pane::ActivateItem", 4],
+      "alt-6": ["pane::ActivateItem", 5],
+      "alt-7": ["pane::ActivateItem", 6],
+      "alt-8": ["pane::ActivateItem", 7],
+      "alt-9": ["pane::ActivateItem", 8]
+    }
+  },
+  {
+    // VSCode/editor defaults. Vim actions that share a chord (Ctrl+D,
+    // Ctrl+F, Ctrl+U, Ctrl+W, Ctrl+O, ...) are different action names, so
+    // they keep working.
+    "context": "Editor",
+    "unbind": {
+      "ctrl-z": "editor::Undo",
+      "ctrl-shift-z": "editor::Redo",
+      "ctrl-y": "editor::Redo",
+      "ctrl-shift-u": "editor::RedoSelection",
+      "ctrl-u": "editor::UndoSelection",
+      "ctrl-l": "editor::SelectLine",
+      "ctrl-;": "editor::ToggleLineNumbers",
+      "ctrl-'": "editor::ToggleSelectedDiffHunks",
+      "ctrl-{": "editor::Fold",
+      "ctrl-}": "editor::UnfoldLines",
+      "ctrl-|": "editor::MoveToEnclosingBracket",
+      "ctrl-m": "editor::MoveToEnclosingBracket",
+      "ctrl-[": "editor::Outdent",
+      "ctrl-]": "editor::Indent",
+      "ctrl-/": "editor::ToggleComments",
+      "ctrl-k ctrl-c": "editor::ToggleComments",
+      "ctrl-k ctrl-/": "editor::ToggleBlockComments",
+      "shift-alt-a": "editor::ToggleBlockComments",
+      "ctrl-.": "editor::ToggleCodeActions",
+      "ctrl-shift-i": "editor::Format",
+      "ctrl-shift-j": "editor::JoinLines",
+      "ctrl-shift-k": "editor::DeleteLine",
+      "ctrl-enter": "editor::NewlineBelow",
+      "ctrl-shift-enter": "editor::NewlineAbove",
+      "ctrl-alt-enter": "editor::OpenExcerptsSplit",
+      "ctrl-backspace": "editor::DeleteToPreviousWordStart",
+      "ctrl-delete": "editor::DeleteToNextWordEnd",
+      "ctrl-left": "editor::MoveToPreviousWordStart",
+      "ctrl-right": "editor::MoveToNextWordEnd",
+      "ctrl-home": "editor::MoveToBeginning",
+      "ctrl-end": "editor::MoveToEnd",
+      "ctrl-up": "editor::LineUp",
+      "ctrl-down": "editor::LineDown",
+      "ctrl-shift-left": "editor::SelectToPreviousWordStart",
+      "ctrl-shift-right": "editor::SelectToNextWordEnd",
+      "ctrl-shift-home": "editor::SelectToBeginning",
+      "ctrl-shift-end": "editor::SelectToEnd",
+      "ctrl-alt-backspace": "editor::DeleteToPreviousSubwordStart",
+      "ctrl-alt-delete": "editor::DeleteToNextSubwordEnd",
+      "ctrl-alt-h": "editor::DeleteToPreviousSubwordStart",
+      "ctrl-alt-d": "editor::DeleteToNextSubwordEnd",
+      "ctrl-alt-left": "editor::MoveToPreviousSubwordStart",
+      "ctrl-alt-right": "editor::MoveToNextSubwordEnd",
+      "ctrl-alt-shift-left": "editor::SelectToPreviousSubwordStart",
+      "ctrl-alt-shift-right": "editor::SelectToNextSubwordEnd",
+      "ctrl-alt-shift-b": "editor::SelectToPreviousSubwordStart",
+      "ctrl-alt-shift-f": "editor::SelectToNextSubwordEnd",
+      "ctrl-alt-space": "editor::ShowCharacterPalette",
+      "ctrl-space": "editor::ShowCompletions",
+      "ctrl-shift-space": "editor::ShowWordCompletions",
+      "ctrl-insert": "editor::Copy",
+      "ctrl-alt-e": "editor::SelectEnclosingSymbol",
+      "ctrl-alt-shift-c": "editor::DisplayCursorNames",
+      "ctrl-alt-shift-e": "editor::ToggleEditPrediction",
+      "ctrl-shift-backspace": "editor::GoToPreviousChange",
+      "ctrl-shift-alt-backspace": "editor::GoToNextChange",
+      "alt-up": "editor::MoveLineUp",
+      "alt-down": "editor::MoveLineDown",
+      "ctrl-alt-shift-up": "editor::DuplicateLineUp",
+      "ctrl-alt-shift-down": "editor::DuplicateLineDown",
+      "alt-shift-right": "editor::SelectLargerSyntaxNode",
+      "alt-shift-left": "editor::SelectSmallerSyntaxNode",
+      "shift-alt-up": "editor::AddSelectionAbove",
+      "shift-alt-down": "editor::AddSelectionBelow",
+      "ctrl-shift-l": "editor::SelectAllMatches",
+      "ctrl-f2": "editor::SelectAllMatches",
+      "ctrl-d": "editor::SelectNext",
+      "ctrl-shift-down": "editor::SelectNext",
+      "ctrl-shift-up": "editor::SelectPrevious",
+      "ctrl-k ctrl-d": "editor::SelectNext",
+      "ctrl-k ctrl-shift-d": "editor::SelectPrevious",
+      "f2": "editor::Rename",
+      "f8": "editor::GoToDiagnostic",
+      "shift-f8": "editor::GoToPreviousDiagnostic",
+      "f9": "editor::ToggleBreakpoint",
+      "f12": "editor::GoToDefinition",
+      "alt-f12": "editor::GoToDefinitionSplit",
+      "ctrl-shift-f10": "editor::GoToDefinitionSplit",
+      "ctrl-f12": "editor::GoToTypeDefinition",
+      "shift-f12": "editor::GoToImplementation",
+      "alt-ctrl-f12": "editor::GoToTypeDefinitionSplit",
+      "alt-shift-f12": "editor::FindAllReferences",
+      "ctrl-f": "buffer_search::Deploy",
+      "ctrl-h": "buffer_search::DeployReplace",
+      "ctrl-g": "go_to_line::Toggle",
+      "ctrl-\\": "pane::SplitRight",
+      "ctrl-alt-f": "text_finder::Toggle",
+      "ctrl-shift-o": "outline::Toggle",
+      "ctrl-shift-e": "pane::RevealInProjectPanel"
+    }
+  },
+  {
+    // Project panel: keep clipboard/undo, but drop the VSCode-only chords.
+    // The vim keymap already supplies %, d, shift-r, shift-d, x, s, etc.
+    "context": "ProjectPanel",
+    "unbind": {
+      "ctrl-n": "project_panel::NewFile",
+      "alt-ctrl-n": "project_panel::NewDirectory",
+      "f2": "project_panel::Rename",
+      "ctrl-left": "project_panel::CollapseAllEntries",
+      "ctrl-right": "project_panel::ExpandAllEntries",
+      "ctrl-alt-shift-f": "project_panel::NewSearchInDirectory",
+      "alt-ctrl-r": "project_panel::RevealInFileManager",
+      "ctrl-shift-enter": "workspace::OpenWithSystem"
+    }
+  },
+  {
+    "context": "OutlinePanel",
+    "unbind": {
+      "alt-copy": "outline_panel::CopyPath",
+      "ctrl-alt-c": "outline_panel::CopyPath",
+      "alt-ctrl-r": "outline_panel::RevealInFileManager",
+      "ctrl-alt-enter": "editor::OpenExcerptsSplit"
+    }
+  },
+  {
+    // Bare Space is vim::WrappingRight in Zed's vim keymap. Unbind it so the
+    // leader chord does not wait on a timeout.
+    "context": "VimControl",
+    "unbind": {
+      "space": "vim::WrappingRight"
+    }
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  //  BELT-AND-BRACES: null bindings while vim mode is active
+  //
+  //  The `unbind` blocks above remove the real defaults. These nulls are a
+  //  second layer that swallows any remaining stock chord in vim contexts,
+  //  including chords that were not action-specific enough to unbind.
+  //
+  //  Vim-style replacements (all defined above):
+  //    Ctrl+Z / Ctrl+Shift+Z        undo / redo          -> l / L
+  //    Ctrl+C / Ctrl+X / Ctrl+V     copy / cut / paste   -> y / d / p
+  //    Ctrl+Insert                  copy                 -> y
+  //    Ctrl+A                       select all           -> g g V G
+  //    Ctrl+S                       save                 -> Space f s
+  //    Ctrl+Shift+S                 save as              -> Space f shift-s
+  //    Ctrl+Alt+S                   save all             -> Space f shift-a
+  //    Ctrl+P                       open file            -> Space Space
+  //    Ctrl+Shift+P                 command palette      -> Space :
+  //    Ctrl+Shift+F                 project search       -> Space /
+  //    Ctrl+Shift+E                 file explorer        -> Space e
+  //    Ctrl+Shift+G                 git panel            -> Space g g
+  //    Ctrl+Shift+B                 outline / symbols    -> Space s s
+  //    Ctrl+Shift+M                 diagnostics panel    -> Space x x
+  //    Ctrl+Shift+X                 extensions           -> Space l
+  //    Ctrl+`                       terminal             -> Space f t
+  //                                  (kept as an escape hatch when the
+  //                                   terminal itself has focus; Ctrl+~ removed)
+  //    Ctrl+,                       settings             -> Space u ,
+  //    Ctrl+.                       code actions         -> Space c a
+  //    Ctrl+/                       toggle comment       -> g c c
+  //    Ctrl+Shift+I                 format file          -> Space c f
+  //    Ctrl+Shift+J                 join lines           -> Space c j
+  //    Ctrl+Shift+K                 delete line          -> d d
+  //    Ctrl+;                       line numbers         -> Space u l
+  //    Ctrl+' / Ctrl+"              diff hunks           -> Space g h p
+  //    Ctrl+{ / Ctrl+}              fold / unfold        -> Space c z / Space c shift-z
+  //    Ctrl+Enter / Ctrl+Shift+Enter new line below/above-> o / O
+  //    Ctrl+Tab / Ctrl+Shift+Tab    tab switcher         -> H / I  (or Space b j)
+  //    Ctrl+F4                      close tab            -> Space b d
+  //    Ctrl+Shift+T                 reopen closed tab    -> Space b u
+  //    Ctrl+Shift+W                 close window         -> Space q q
+  //    Ctrl+Shift+N                 new window           -> Space q n
+  //    Ctrl+\                       split right          -> Space w v
+  //    Ctrl+Left/Right              word left/right      -> b / w
+  //    Ctrl+Home/End                file start/end       -> g g / G
+  //    Ctrl+Up/Down                 scroll line          -> ctrl-e / ctrl-y  (vim)
+  //    Ctrl+Backspace/Delete        delete word          -> d b / d w
+  //    Ctrl+Shift+arrows            select by word/line  -> v then motion
+  //    Ctrl+Space                   completions          -> i then type (or ctrl-n)
+  //    Ctrl+- / Ctrl+= / Ctrl+0     font size            -> Space u - / Space u + / Space u 0
+  //    Ctrl+L                       select line          -> V
+  //    Ctrl+Shift+H                 project replace      -> Space / (then toggle replace)
+  //    Ctrl+Shift+Backspace         previous change      -> Space g d (git panel)
+  //
+  //  Insert mode is covered too: the save/panel/tab/settings/theme chords are
+  //  unbound while typing, while vim's own Ctrl keys stay (Ctrl+R register,
+  //  Ctrl+W delete word, Ctrl+N/P completion, Ctrl+O temporary normal, ...).
+  //
+  //  Deliberately left alone (they do not collide with vim editing):
+  //    Ctrl+W (window prefix), Ctrl+A/X (increment/decrement), Ctrl+D/U,
+  //    Ctrl+F/B, Ctrl+E/Y, Ctrl+R (redo), Ctrl+O (jump back), Ctrl+] (goto
+  //    definition), Ctrl+V/Q (visual block), Ctrl+J/M, Ctrl+H/N/E/I (panes),
+  //    Ctrl+PageUp/PageDown (tabs), Ctrl+Shift+V (paste), Ctrl+C/X/V
+  //    (clipboard in insert mode), plus terminal copy/paste and tty keys.
+  //  Debugger F-keys, dock-size chords and the old VSCode F-keys are gone;
+  //  use the Space d / Space u leaders instead.
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    // Ctrl+C also exits visual mode in vim, so only unbind its Zed "copy"
+    // meaning in normal mode.
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "ctrl-c": null
+    }
+  },
+  {
+    "context": "(vim_mode == normal || vim_mode == visual) && !menu",
+    "bindings": {
+      // Zed's vim keymap binds bare Space to vim::WrappingRight. Any chord
+      // whose first key is also bound gets a ~300ms timeout, which is why the
+      // which-key menu used to flash and vanish. Unbinding bare Space removes
+      // that timeout: the menu now stays until you press the next key (Esc
+      // cancels). Space alone does nothing, which is normal for a leader.
+      "space": null,
+
+      // clipboard / undo
+      "ctrl-z": null,
+      "ctrl-shift-z": null,
+      "ctrl-insert": null,
+      "ctrl-space": null,
+      "ctrl-shift-space": null,
+
+      // save / files / workspace
+      "ctrl-s": null,
+      "ctrl-shift-s": null,
+      "ctrl-alt-s": null,
+      "ctrl-p": null,
+      "ctrl-shift-p": null,
+      "ctrl-shift-f": null,
+      "ctrl-shift-e": null,
+      "ctrl-shift-g": null,
+      "ctrl-shift-b": null,
+      "ctrl-shift-m": null,
+      "ctrl-shift-x": null,
+      "ctrl-shift-n": null,
+      "ctrl-shift-w": null,
+      "ctrl-shift-t": null,
+      "ctrl-alt-f": null,
+      "ctrl-,": null,
+      "ctrl-`": null,
+      "ctrl-~": null,
+
+      // tabs / panes
+      "ctrl-tab": null,
+      "ctrl-shift-tab": null,
+      "ctrl-f4": null,
+      "ctrl-f6": null,
+      "ctrl-\\": null,
+
+      // editor actions
+      "ctrl-.": null,
+      "ctrl-/": null,
+      "ctrl-l": null,
+      "ctrl-;": null,
+      "ctrl-'": null,
+      "ctrl-\"": null,
+      "ctrl-{": null,
+      "ctrl-}": null,
+      "ctrl-|": null,
+      "ctrl-:": null,
+      "ctrl-shift-i": null,
+      "ctrl-shift-j": null,
+      "ctrl-shift-k": null,
+      "ctrl-shift-l": null,
+      "ctrl-shift-o": null,
+      "ctrl-shift-c": null,
+      "ctrl-shift-h": null,
+      "ctrl-shift-backspace": null,
+      "ctrl-shift-alt-backspace": null,
+      "ctrl-enter": null,
+      "ctrl-shift-enter": null,
+      "ctrl-f2": null,
+      "ctrl-shift-u": null,
+      "ctrl-alt-enter": null,
+      "ctrl-alt-e": null,
+      "ctrl-alt-shift-c": null,
+      "ctrl-alt-shift-e": null,
+      "ctrl-alt-y": null,
+
+      // word / caret / selection movement
+      "ctrl-backspace": null,
+      "ctrl-delete": null,
+      "ctrl-left": null,
+      "ctrl-right": null,
+      "ctrl-home": null,
+      "ctrl-end": null,
+      "ctrl-up": null,
+      "ctrl-down": null,
+      "ctrl-shift-left": null,
+      "ctrl-shift-right": null,
+      "ctrl-shift-home": null,
+      "ctrl-shift-end": null,
+      "ctrl-shift-up": null,
+      "ctrl-shift-down": null,
+      "ctrl-alt-backspace": null,
+      "ctrl-alt-delete": null,
+      "ctrl-alt-h": null,
+      "ctrl-alt-d": null,
+      "ctrl-alt-left": null,
+      "ctrl-alt-right": null,
+      "ctrl-alt-shift-left": null,
+      "ctrl-alt-shift-right": null,
+      "ctrl-alt-shift-b": null,
+      "ctrl-alt-shift-f": null,
+      "ctrl-alt-shift-up": null,
+      "ctrl-alt-shift-down": null,
+      "ctrl-alt-space": null,
+
+      // font size
+      "ctrl-+": null,
+      "ctrl-=": null,
+      "ctrl--": null,
+      "ctrl-0": null
+    }
+  },
+  {
+    // Insert mode: only Zed's window/file/panel shortcuts are unbound.
+    // Vim's insert-mode Ctrl keys (R, W, U, O, N, P, X, T, D, E, Y, K, V, Q)
+    // are left untouched.
+    "context": "vim_mode == insert && !menu",
+    "bindings": {
+      "ctrl-z": null,
+      "ctrl-shift-z": null,
+      "ctrl-a": null,
+      "ctrl-insert": null,
+      "ctrl-shift-s": null,
+      "ctrl-shift-p": null,
+      "ctrl-shift-f": null,
+      "ctrl-shift-e": null,
+      "ctrl-shift-g": null,
+      "ctrl-shift-b": null,
+      "ctrl-shift-m": null,
+      "ctrl-shift-x": null,
+      "ctrl-shift-n": null,
+      "ctrl-shift-w": null,
+      "ctrl-shift-t": null,
+      "ctrl-tab": null,
+      "ctrl-shift-tab": null,
+      "ctrl-f4": null,
+      "ctrl-,": null,
+      "ctrl-`": null,
+      "ctrl-~": null,
+      "ctrl-?": null,
+      "ctrl-shift-i": null,
+      "ctrl-shift-j": null,
+      "ctrl-shift-k": null,
+      "ctrl-shift-l": null,
+      "ctrl-shift-o": null,
+      "ctrl-shift-c": null,
+      "ctrl-shift-h": null,
+      "ctrl-shift-backspace": null,
+      "ctrl-shift-alt-backspace": null,
+      "ctrl-shift-u": null,
+      "ctrl-0": null,
+      "ctrl-+": null,
+      "ctrl-=": null,
+      "ctrl--": null
+    }
+  }
+]

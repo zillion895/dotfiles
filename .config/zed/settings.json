@@ -1,0 +1,162 @@
+// Zed settings — Vim-first, minimal chrome
+//
+// For information on how to configure Zed, see the Zed documentation:
+// https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from
+// the command palette (Space :).
+{
+  "window_title_format": "${projectName}${separator}${fileName}",
+  "disable_ai": true,
+  "agent": {
+    "default_model": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "enable_thinking": false
+    },
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "edit_predictions": {
+    "provider": "ollama"
+  },
+  "cli_default_open_behavior": "existing_window",
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "relative_line_numbers": "enabled",
+  "vim_mode": true,
+  // Same as nvim's `vim.opt.clipboard = "unnamedplus"`
+  "vim": {
+    "use_system_clipboard": "always"
+  },
+  // Which-key: shows the available <leader> continuations while a chord is
+  // pending (the side menu of shortcuts).
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 200
+  },
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "Everforest Dark Hard (material)"
+  },
+  // Blend the tab strip into the editor: same background as the code surface,
+  // so the row reads as a thin filename line rather than a raised toolbar.
+  // Delete this block to get the theme's normal tab shading back.
+  "theme_overrides": {
+    "Kanagawa Dragon": {
+      "tab_bar.background": "#181616",
+      "tab.inactive_background": "#181616",
+      "tab.active_background": "#181616"
+    },
+    "One Light": {
+      "tab_bar.background": "#fafafaff",
+      "tab.inactive_background": "#fafafaff",
+      "tab.active_background": "#fafafaff"
+    },
+    "Everforest Dark Hard (material)":{
+      "editor.background": "#1e2326",
+      "editor.gutter.background": "#1e2326",
+      "tab.inactive_background":"#1a1e20",
+      "toolbar.background": "#1e2326",
+      "tab_bar.background": "#131618",
+      "hint.background": "#1e2326",
+      "title_bar.background": "#1a1e20"
+  }
+
+},
+
+  // ── Panels are toggles, not open-only ──────────────────────────────────────
+  // Pressing the same shortcut for a panel that already has focus now hides
+  // the panel instead of just returning focus to the editor:
+  //   Space e       project panel
+  //   Space s s     outline panel
+  //   Space g g     git panel
+  //   Space d d     debug panel
+  //   Space f t     terminal panel (already a visibility toggle)
+  "close_panel_on_toggle": true,
+
+  // ── Remove VSCode-ish visual chrome ────────────────────────────────────────
+  // Tab strip is on, but stripped to plain filename labels: no buttons, icons,
+  // git status, diagnostics, or always-visible close buttons. Hide it entirely
+  // with Space u shift-a, or switch tabs with Space , / Space b j.
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false,
+    "show_tab_bar_buttons": false,
+    "show_pinned_tabs_in_separate_row": false
+  },
+  "tabs": {
+    "git_status": false,
+    "file_icons": false,
+    "show_diagnostics": "off",
+    "show_close_button": "hover"
+  },
+  // Strip the title bar down to the window controls. show_menus hides the
+  // in-title-bar menu entries; the OS window controls may still remain.
+  "title_bar": {
+    "show_branch_status_icon": false,
+    "show_branch_name": false,
+    "show_worktree_name": false,
+    "show_project_items": false,
+    "show_onboarding_banner": false,
+    "show_user_picture": false,
+    "show_user_menu": false,
+    "show_sign_in": false,
+    "show_menus": false
+  },
+  // No breadcrumbs, quick-action buttons, selections menu, or agent review.
+  "toolbar": {
+    "breadcrumbs":true,
+    "quick_actions": false,
+    "selections_menu": false,
+    "agent_review": false,
+    "code_actions": false
+  },
+  // No bottom status bar. Re-enable with "experimental.show": true if you
+  // want the cursor position / language buttons back.
+  "status_bar": {
+    "experimental.show": true
+  },
+  // No scrollbars or minimap.
+  "scrollbar": {
+    "show": "never",
+    "cursors": false,
+    "git_diff": false,
+    "search_results": false,
+    "selected_text": false,
+    "selected_symbol": false,
+    "diagnostics": "none",
+    "axes": {
+      "horizontal": false,
+      "vertical": false
+    }
+  },
+  "minimap": {
+    "show": "never"
+  },
+  // Keep line numbers and breakpoints; drop the other gutter decorations.
+  "gutter": {
+    "git_gutter_width": "default",
+    "line_numbers": true,
+    "runnables": false,
+    "bookmarks": false,
+    "breakpoints": true,
+    "folds": true
+  },
+  "indent_guides": {
+    "enabled": true
+  },
+  "show_wrap_guides": true,
+  "show_whitespaces": "boundary",
+  "cursor_blink": false,
+  // Cursor in the integrated terminal: solid block, no blinking (nvim-like).
+  "terminal": {
+    "blinking": "off",
+    "shell":{
+      "program": "fish"
+    }
+  }
+
+}

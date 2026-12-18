@@ -1,0 +1,410 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  Zellij — Ryuuko rice
+//  Theme + keybinds reload live; shell/layout settings apply to new sessions
+//  Palette matches Ryuuko (see themes/ryuuko.kdl)
+//  Keys match the Colemak nvim map in ~/.config/nvim/lua/config/keymaps.lua
+//
+//  Colemak movement everywhere:   h = left   n = down   e = up   i = right
+//
+//  Modes:  Ctrl p pane · Ctrl t tab · Ctrl n resize · Ctrl h move
+//          Ctrl s scroll · Ctrl o session · Ctrl b tmux · Ctrl g locked
+//
+//  Alt layer: prefix-free shortcuts (no Ctrl+p needed) for focus,
+//  resize, splits, tabs and scrollback. Hyprland owns Alt + a r s t
+//  d h n e i o for workspaces 1-10, so the Alt layer never touches
+//  those letters — see the map further down.
+// ---------------------------------------------------------------- keybinds ──
+
+
+
+keybinds clear-defaults=true {
+    locked {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+        bind "Ctrl b" { SwitchToMode "normal"; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // TMUX PREFIX: Ctrl+b
+    // ─────────────────────────────────────────────────────────────
+    tmux {
+        // Navigate panes — Colemak
+        bind "h" { MoveFocus "left"; SwitchToMode "normal"; }
+        bind "n" { MoveFocus "down"; SwitchToMode "normal"; }
+        bind "e" { MoveFocus "up"; SwitchToMode "normal"; }
+        bind "i" { MoveFocus "right"; SwitchToMode "normal"; }
+
+        bind "left" { MoveFocus "left"; SwitchToMode "normal"; }
+        bind "down" { MoveFocus "down"; SwitchToMode "normal"; }
+        bind "up" { MoveFocus "up"; SwitchToMode "normal"; }
+        bind "right" { MoveFocus "right"; SwitchToMode "normal"; }
+
+        // Split panes — letters, no special characters
+        bind "a" { NewPane; SwitchToMode "normal"; }
+        bind "v" { NewPane "down"; SwitchToMode "normal"; }
+        bind "r" { NewPane "right"; SwitchToMode "normal"; }
+        bind "s" { NewPane "stacked"; SwitchToMode "normal"; }
+
+        // Pane management
+        bind "o" { FocusNextPane; SwitchToMode "normal"; }
+        bind "x" { CloseFocus; SwitchToMode "normal"; }
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "normal"; }
+        bind "f" { ToggleFloatingPanes; SwitchToMode "normal"; }
+        bind "p" { SwitchFocus; SwitchToMode "normal"; }
+
+        // Tabs
+        bind "c" { NewTab; SwitchToMode "normal"; }
+        bind "w" { GoToNextTab; SwitchToMode "normal"; }
+        bind "b" { GoToPreviousTab; SwitchToMode "normal"; }
+        bind "R" { SwitchToMode "renametab"; TabNameInput 0; }
+
+        bind "1" { GoToTab 1; SwitchToMode "normal"; }
+        bind "2" { GoToTab 2; SwitchToMode "normal"; }
+        bind "3" { GoToTab 3; SwitchToMode "normal"; }
+        bind "4" { GoToTab 4; SwitchToMode "normal"; }
+        bind "5" { GoToTab 5; SwitchToMode "normal"; }
+        bind "6" { GoToTab 6; SwitchToMode "normal"; }
+        bind "7" { GoToTab 7; SwitchToMode "normal"; }
+        bind "8" { GoToTab 8; SwitchToMode "normal"; }
+        bind "9" { GoToTab 9; SwitchToMode "normal"; }
+
+        // Resize mode
+        bind "m" { SwitchToMode "resize"; }
+
+        // Move pane mode
+        bind "g" { SwitchToMode "move"; }
+
+        // Scrollback
+        bind "l" { SwitchToMode "scroll"; }
+
+        // Sessions
+        bind "d" { Detach; }
+
+        // Send the prefix through to a nested terminal
+        bind "Ctrl b" { Write 2; SwitchToMode "normal"; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // RESIZE MODE — Colemak
+    // ─────────────────────────────────────────────────────────────
+    resize {
+        bind "h" { Resize "Increase left"; }
+        bind "n" { Resize "Increase down"; }
+        bind "e" { Resize "Increase up"; }
+        bind "i" { Resize "Increase right"; }
+
+        bind "Shift h" { Resize "Decrease left"; }
+        bind "Shift n" { Resize "Decrease down"; }
+        bind "Shift e" { Resize "Decrease up"; }
+        bind "Shift i" { Resize "Decrease right"; }
+
+        bind "left" { Resize "Increase left"; }
+        bind "down" { Resize "Increase down"; }
+        bind "up" { Resize "Increase up"; }
+        bind "right" { Resize "Increase right"; }
+
+        bind "Ctrl n" { SwitchToMode "normal"; }
+        bind "esc" { SwitchToMode "normal"; }
+        bind "enter" { SwitchToMode "normal"; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // MOVE PANE MODE
+    // ─────────────────────────────────────────────────────────────
+    move {
+        bind "h" { MovePane "left"; }
+        bind "n" { MovePane "down"; }
+        bind "e" { MovePane "up"; }
+        bind "i" { MovePane "right"; }
+
+        bind "left" { MovePane "left"; }
+        bind "down" { MovePane "down"; }
+        bind "up" { MovePane "up"; }
+        bind "right" { MovePane "right"; }
+
+        bind "esc" { SwitchToMode "normal"; }
+        bind "enter" { SwitchToMode "normal"; }
+        bind "Ctrl h" { SwitchToMode "normal"; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // SCROLLBACK
+    // ─────────────────────────────────────────────────────────────
+    scroll {
+        bind "n" { ScrollDown; }
+        bind "e" { ScrollUp; }
+        bind "h" { PageScrollUp; }
+        bind "i" { PageScrollDown; }
+
+        bind "down" { ScrollDown; }
+        bind "up" { ScrollUp; }
+        bind "PageDown" { PageScrollDown; }
+        bind "PageUp" { PageScrollUp; }
+
+        bind "d" { HalfPageScrollDown; }
+        bind "u" { HalfPageScrollUp; }
+        bind "s" { SwitchToMode "entersearch"; SearchInput 0; }
+        bind "o" { EditScrollback; SwitchToMode "normal"; }
+        bind "c" { CopyLastCommandOutput; SwitchToMode "normal"; }
+
+        bind "Ctrl b" { PageScrollUp; }
+        bind "Ctrl f" { PageScrollDown; }
+        bind "Ctrl c" { ScrollToBottom; SwitchToMode "normal"; }
+        bind "Ctrl s" { SwitchToMode "normal"; }
+        bind "esc" { SwitchToMode "normal"; }
+        bind "enter" { SwitchToMode "normal"; }
+    }
+
+    search {
+        bind "k" { Search "down"; }
+        bind "Shift k" { Search "up"; }
+        bind "p" { Search "up"; }
+        bind "c" { SearchToggleOption "CaseSensitivity"; }
+        bind "o" { SearchToggleOption "WholeWord"; }
+        bind "w" { SearchToggleOption "Wrap"; }
+        bind "esc" { SwitchToMode "normal"; }
+        bind "enter" { SwitchToMode "normal"; }
+    }
+
+    entersearch {
+        bind "Ctrl c" { SwitchToMode "scroll"; }
+        bind "esc" { SwitchToMode "scroll"; }
+        bind "enter" { SwitchToMode "search"; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // RENAME TAB
+    // ─────────────────────────────────────────────────────────────
+    renametab {
+        bind "esc" { UndoRenameTab; SwitchToMode "normal"; }
+        bind "Ctrl c" { SwitchToMode "normal"; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // PANE MODE — Colemak, same letters as the Ctrl+b map
+    // ─────────────────────────────────────────────────────────────
+    pane {
+        bind "h" { MoveFocus "left"; }
+        bind "n" { MoveFocus "down"; }
+        bind "e" { MoveFocus "up"; }
+        bind "i" { MoveFocus "right"; }
+
+        bind "left" { MoveFocus "left"; }
+        bind "down" { MoveFocus "down"; }
+        bind "up" { MoveFocus "up"; }
+        bind "right" { MoveFocus "right"; }
+
+        bind "a" { NewPane; SwitchToMode "normal"; }
+        bind "v" { NewPane "down"; SwitchToMode "normal"; }
+        bind "r" { NewPane "right"; SwitchToMode "normal"; }
+        bind "s" { NewPane "stacked"; SwitchToMode "normal"; }
+        bind "x" { CloseFocus; SwitchToMode "normal"; }
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "normal"; }
+        bind "f" { ToggleFloatingPanes; SwitchToMode "normal"; }
+        bind "o" { FocusNextPane; SwitchToMode "normal"; }
+        bind "p" { SwitchFocus; SwitchToMode "normal"; }
+        bind "w" { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
+
+        bind "Ctrl p" { SwitchToMode "normal"; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // TAB MODE
+    // ─────────────────────────────────────────────────────────────
+    tab {
+        bind "c" { NewTab; SwitchToMode "normal"; }
+        bind "i" { GoToNextTab; }
+        bind "w" { GoToNextTab; }
+        bind "h" { GoToPreviousTab; }
+        bind "b" { GoToPreviousTab; }
+        bind "x" { CloseFocus; SwitchToMode "normal"; }
+        bind "R" { SwitchToMode "renametab"; TabNameInput 0; }
+
+        bind "1" { GoToTab 1; SwitchToMode "normal"; }
+        bind "2" { GoToTab 2; SwitchToMode "normal"; }
+        bind "3" { GoToTab 3; SwitchToMode "normal"; }
+        bind "4" { GoToTab 4; SwitchToMode "normal"; }
+        bind "5" { GoToTab 5; SwitchToMode "normal"; }
+        bind "6" { GoToTab 6; SwitchToMode "normal"; }
+        bind "7" { GoToTab 7; SwitchToMode "normal"; }
+        bind "8" { GoToTab 8; SwitchToMode "normal"; }
+        bind "9" { GoToTab 9; SwitchToMode "normal"; }
+
+        bind "Ctrl t" { SwitchToMode "normal"; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // SESSION MODE
+    // ─────────────────────────────────────────────────────────────
+    session {
+        bind "d" { Detach; }
+        bind "Ctrl o" { SwitchToMode "normal"; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // NORMAL MODE: MODE ENTRY + PREFIX-FREE ALT LAYER
+    //  clear-defaults=true above wipes zellij's built-in keys, so
+    //  every mode-entry binding has to be declared explicitly here.
+    //
+    //  IMPORTANT: Hyprland owns ALT + A R S T D H N E I O (and the
+    //  Shift variants) for workspaces 1-10, so those combos are
+    //  swallowed by the compositor before they ever reach the
+    //  terminal. Nothing below uses them on purpose.
+    //
+    //  Free on the Alt layer: q w f g z x c v b j k l m y u p,
+    //  the arrows, and 1-9.
+    //
+    //    Alt ← ↓ ↑ →         move focus
+    //    Alt Shift ← ↓ ↑ →   resize pane
+    //    Alt v / Alt y       split down / split right
+    //    Alt x               close pane
+    //    Alt z               fullscreen (zoom)
+    //    Alt f               floating panes
+    //    Alt p               toggle pane focus (zoom-mix)
+    //    Alt c               new tab
+    //    Alt w / Alt b       next / previous tab
+    //    Alt 1-9             go to tab
+    //    Alt l               scrollback
+    //    Alt m               resize mode
+    //    Alt q               detach
+    // ─────────────────────────────────────────────────────────────
+    normal {
+        // Mode entry
+        bind "Ctrl p" { SwitchToMode "pane"; }
+        bind "Ctrl t" { SwitchToMode "tab"; }
+        bind "Ctrl n" { SwitchToMode "resize"; }
+        bind "Ctrl h" { SwitchToMode "move"; }
+        bind "Ctrl s" { SwitchToMode "scroll"; }
+        bind "Ctrl o" { SwitchToMode "session"; }
+
+        // Focus
+        bind "Alt left" { MoveFocus "left"; }
+        bind "Alt down" { MoveFocus "down"; }
+        bind "Alt up" { MoveFocus "up"; }
+        bind "Alt right" { MoveFocus "right"; }
+
+        // Resize
+        bind "Alt Shift left" { Resize "Increase left"; }
+        bind "Alt Shift down" { Resize "Increase down"; }
+        bind "Alt Shift up" { Resize "Increase up"; }
+        bind "Alt Shift right" { Resize "Increase right"; }
+
+        // Panes
+        bind "Alt v" { NewPane "down"; }
+        bind "Alt y" { NewPane "right"; }
+        bind "Alt x" { CloseFocus; }
+        bind "Alt z" { ToggleFocusFullscreen; }
+        bind "Alt f" { ToggleFloatingPanes; }
+        bind "Alt p" { SwitchFocus; }
+
+        // Tabs
+        bind "Alt c" { NewTab; }
+        bind "Alt w" { GoToNextTab; }
+        bind "Alt b" { GoToPreviousTab; }
+
+        bind "Alt 1" { GoToTab 1; }
+        bind "Alt 2" { GoToTab 2; }
+        bind "Alt 3" { GoToTab 3; }
+        bind "Alt 4" { GoToTab 4; }
+        bind "Alt 5" { GoToTab 5; }
+        bind "Alt 6" { GoToTab 6; }
+        bind "Alt 7" { GoToTab 7; }
+        bind "Alt 8" { GoToTab 8; }
+        bind "Alt 9" { GoToTab 9; }
+
+        // Modes / session
+        bind "Alt l" { SwitchToMode "scroll"; }
+        bind "Alt m" { SwitchToMode "resize"; }
+        bind "Alt q" { Detach; }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // NORMAL MODE: PREFIX ENTRY
+    // ─────────────────────────────────────────────────────────────
+    shared_except "locked" "scroll" "search" "tmux" {
+        bind "Ctrl b" { SwitchToMode "tmux"; }
+    }
+
+    // Escape is always an exit from special modes
+    shared_except "normal" "locked" "entersearch" "renametab" {
+        bind "esc" { SwitchToMode "normal"; }
+    }
+
+    shared_except "normal" "locked" "entersearch" {
+        bind "enter" { SwitchToMode "normal"; }
+    }
+
+    // Emergency exit from locked mode
+    shared_except "locked" {
+        bind "Ctrl g" { SwitchToMode "locked"; }
+        bind "Ctrl q" { Quit; }
+    }
+}
+// ──────────────────────────────────────────────────────────────── rice ───────
+
+// Start every pane with fish
+default_shell "/usr/bin/fish"
+// Start locked: keystrokes go straight to the shell until Ctrl g (or Ctrl b)
+default_mode "locked"
+default_layout "rice"
+
+// Ryuuko
+theme "ryuuko"
+theme_dir "/home/zillion895/.config/zellij/themes"
+layout_dir "/home/zillion895/.config/zellij/layouts"
+
+simplified_ui false
+show_startup_tips false
+show_release_notes false
+
+// Frames & panes
+pane_frames true
+pane_frame_style "full"
+stacked_resize true
+stacked_pane_list true
+auto_layout true
+
+// Rounded frames; hide the random session name from the bar
+ui {
+    pane_frames {
+        rounded_corners true
+        hide_session_name true
+    }
+}
+
+// Mouse
+mouse_mode true
+advanced_mouse_actions true
+mouse_hover_effects true
+mouse_hover_tips false
+focus_follows_mouse false
+mouse_click_through false
+
+// Clipboard (Wayland / Hyprland)
+copy_command "wl-copy"
+copy_clipboard "system"
+copy_on_select true
+
+// Scrollback
+scroll_buffer_size 100000
+scrollback_editor "nvim"
+session_serialization true
+serialize_pane_viewport true
+scrollback_lines_to_serialize 10000
+
+// Terminal niceties (Zellij supports all of these)
+support_kitty_keyboard_protocol true
+support_kitty_graphics_protocol true
+styled_underlines true
+osc8_hyperlinks true
+nested_session_handling "ask"
+host_notification_protocol "auto"
+visual_bell false
+
+// Session behaviour
+on_force_close "detach"
+web_server false
+web_sharing "off"
+
+web_client {
+    font "monospace"
+}

@@ -1,0 +1,32 @@
+# ~/.config/yazi/yazi.toml
+#
+# Openers. `o` runs the first matching command; `O` (Shift+O) or
+# Shift+Enter opens the "Open with" picker listing every entry below.
+
+[opener]
+edit = [
+	{ run = "nvim %s",                  desc = "Neovim (terminal)",        block = true },
+	{ run = "micro %s",                 desc = "Micro (terminal)",         block = true },
+	{ run = "vim %s",                   desc = "Vim (terminal)",           block = true },
+	{ run = "helix %s",                 desc = "Helix (terminal)",         block = true },
+	{ run = "zeditor %s",               desc = "Zed",                      orphan = true },
+	{ run = "libreoffice --writer %s",  desc = "LibreOffice Writer",       orphan = true },
+]
+
+default-app = [
+	{ run = "xdg-open %s1",             desc = "Default app (xdg-open)",   orphan = true },
+]
+
+# Rules are prepended so they win over Yazi's defaults. Text and code get the
+# editor list above plus "open with the system default"; folders are opened
+# with the file manager (Yazi) instead of the editor.
+[open]
+prepend_rules = [
+	{ mime = "folder/*", use = [ "open", "reveal" ] },
+
+	{ mime = "text/*", use = [ "edit", "default-app", "reveal" ] },
+
+	{ mime = "application/{json,ndjson,json5,schema+json,javascript,typescript,toml,yaml,xml,x-shellscript,x-bat,x-powershell,x-desktop,x-php,x-httpd-php,x-ruby,x-perl,sql,ipynb+json,x-zerosize}", use = [ "edit", "default-app", "reveal" ] },
+
+	{ mime = "inode/{empty,x-empty}", use = [ "edit", "default-app", "reveal" ] },
+]

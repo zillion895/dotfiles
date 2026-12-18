@@ -1,0 +1,77 @@
+#!/usr/bin/env sh
+# opencode-friction — read and toggle the opencode prompt gate.
+#
+# The gate lives in ~/.config/opencode/plugins/friction/index.ts.
+# Every prompt must start with the current code (48 characters by default;
+# override with OPENCODE_FRICTION_LENGTH, 32-64).
+set -eu
+
+dir="${XDG_STATE_HOME:-$HOME/.local/state}/opencode/friction"
+code_file="$dir/code"
+off_file="$dir/off"
+quiet_file="$dir/quiet"
+alphabet="abcdefghjkmnpqrstuvwxyz23456789"
+length="${OPENCODE_FRICTION_LENGTH:-48}"
+case "$length" in
+    '' | *[!0-9]*) length=48 ;;
+esac
+if [ "$length" -lt 32 ] || [ "$length" -gt 64 ]; then
+    length=48
+fi
+
+gen() {
+    LC_ALL=C tr -dc "$alphabet" < /dev/urandom | head -c "$length"
+}
+
+case "${1:-show}" in
+show)
+    if [ ! -s "$code_file" ]; then
+        mkdir -p "$dir"
+        (umask 077; gen >"$code_file")
+    fi
+    cat "$code_file"
+    ;;
+rotate | new)
+    mkdir -p "$dir"
+    (umask 077; gen >"$code_file")
+    printf 'new code: '
+    cat "$code_file"
+    ;;
+off)
+    mkdir -p "$dir"
+    : >"$off_file"
+    echo "gate disabled"
+    ;;
+on)
+    rm -f "$off_file"
+    echo "gate enabled"
+    ;;
+quiet)
+    mkdir -p "$dir"
+    : >"$quiet_file"
+    echo "notifications off"
+    ;;
+loud)
+    rm -f "$quiet_file"
+    echo "notifications on"
+    ;;
+status)
+    if [ -f "$off_file" ]; then echo "gate: disabled"; else echo "gate: enabled"; fi
+    if [ -f "$quiet_file" ]; then echo "notifications: off"; else echo "notifications: on"; fi
+    printf 'code: %s\n' "$(cat "$code_file" 2>/dev/null || echo '(none)')"
+    ;;
+*)
+    cat <<'EOF'
+usage: opencode-friction [show|rotate|on|off|quiet|loud|status]
+
+  show     print the current code (default)
+  rotate   generate a new code now
+  off      disable the gate
+  on       re-enable the gate
+  quiet    stop desktop notifications
+  loud     resume desktop notifications
+  status   show gate state and current code
+EOF
+    exit 2
+    ;;
+esac

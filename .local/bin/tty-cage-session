@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Run as cage's only client: keep one monitor enabled, then start foot/Zellij.
+set -euo pipefail
+
+log="${XDG_CACHE_HOME:-$HOME/.cache}/tty-cage-session.log"
+mkdir -p "$(dirname "$log")"
+: >"$log"
+
+# cage has already created the Wayland socket and exported WAYLAND_DISPLAY for
+# this process. Wait briefly for its output manager, then disable all but one.
+ok=0
+chosen=""
+for _ in $(seq 1 50); do
+    if chosen="$("$HOME/.local/bin/tty-monitor" 2>>"$log")"; then
+        ok=1
+        break
+    fi
+    chosen=""
+    sleep 0.1
+done
+if [[ $ok -eq 0 ]]; then
+    echo "tty-cage-session: could not configure outputs; keeping cage defaults" >>"$log"
+fi
+
+# foot reads its font, padding, opacity, and blur settings from
+# ~/.config/foot/foot.ini, so no per-invocation flags are needed here.
+exec foot \
+    zellij attach --create main

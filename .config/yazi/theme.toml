@@ -1,0 +1,12 @@
+# Yazi theme
+#
+# Colors come from the Noctalia "Everforest" palette via a generated flavor:
+#   ~/.config/yazi/flavors/noctalia.yazi/flavor.toml
+#
+# Noctalia regenerates that flavor whenever the palette changes, so keep this
+# file free of explicit color overrides (they would win over the flavor).
+# Your previous hand-written palette is saved as theme.toml.bak.* in this dir.
+
+[flavor]
+dark = "noctalia"
+light = "noctalia"

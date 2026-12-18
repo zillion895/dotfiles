@@ -1,0 +1,31 @@
+layout {
+    // Single bottom line: tabs on the left, mode indicator, hints as a tooltip
+    default_tab_template {
+        children
+        pane size=1 borderless=true {
+            plugin location="zellij:compact-bar" {
+                tooltip "F1"
+            }
+        }
+    }
+
+    // Daily driver: one clean fish pane
+    tab name="shell" focus=true {
+        pane name="fish"
+    }
+
+    // nvim on the left, two shells on the right
+    tab name="dev" split_direction="vertical" {
+        pane name="nvim" command="nvim" size="55%"
+        pane split_direction="horizontal" {
+            pane name="shell"
+            pane name="shell"
+        }
+    }
+
+    // yazi on the left, shell on the right
+    tab name="files" split_direction="vertical" {
+        pane name="yazi" command="yazi" size="40%"
+        pane name="shell"
+    }
+}

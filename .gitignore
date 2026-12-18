@@ -1,0 +1,86 @@
+# Whitelist: ignore everything in the home directory by default, then allow
+# only hand-written configs and rice docs to be tracked in this repo.
+
+/*
+!/.gitignore
+
+# Home dotfiles
+!/.bashrc
+!/.bash_profile
+!/.bash_logout
+!/.tmux.conf
+!/.gitconfig
+!/.gtkrc-2.0
+
+# ~/.config
+!/.config/
+/.config/*
+!/.config/aerc/
+!/.config/btop/
+!/.config/cava/
+!/.config/environment.d/
+!/.config/fastfetch/
+!/.config/fish/
+!/.config/foot/
+!/.config/gtk-3.0/
+!/.config/gtk-4.0/
+!/.config/guvcview2/
+!/.config/helix/
+!/.config/hypr/
+!/.config/lazygit/
+!/.config/lazyllama/
+!/.config/micro/
+!/.config/mpv/
+!/.config/noctalia/
+!/.config/nwg-displays/
+!/.config/nwg-look/
+!/.config/nvim/
+!/.config/opencode/
+!/.config/qt5ct/
+!/.config/rofi/
+!/.config/spotify-player/
+!/.config/systemd/
+!/.config/vocalinux/
+!/.config/xsettingsd/
+!/.config/yazi/
+!/.config/zed/
+!/.config/zellij/
+!/.config/mimeapps.list
+!/.config/QtProject.conf
+!/.config/user-dirs.dirs
+!/.config/user-dirs.locale
+
+# Rice docs
+!/docs/
+/docs/*
+!/docs/riceDocs/
+
+# Hand-written helper scripts
+!/.local/
+/.local/*
+!/.local/bin/
+/.local/bin/*
+!/.local/bin/opencode-friction
+!/.local/bin/tty-cage-session
+!/.local/bin/tty-monitor
+
+# Secrets and machine/app state (never commit)
+/.ssh/
+/.config/opencode/service.json
+/.config/github-copilot/
+/.config/aerc/accounts.conf.lock
+/.config/pulse/
+/.config/pulse-cookie
+
+# Editor / app clutter
+*.bak
+*.bak.*
+*.pre-nvim-toggle-*
+*.good
+*.swp
+*~
+/.config/micro/backups/
+/.config/micro/buffers/
+/.config/zellij/backup/
+/.config/nvim/Untitled
+/.config/yazi/plugins/

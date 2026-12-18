@@ -1,0 +1,147 @@
+// ─────────────────────────────────────────────────────────────────────────────
+//  Ryuuko for Zellij — blue / sage / ember
+//  Palette: Ryuuko:
+//    bg #2c3941   fg #ececec
+//    blue #6a8e95      blue-grey #5d7079
+//    sage #66907d      sage-bright #88b2ac
+//    ember #b18a73     rust #865f5b      sand #b1a990
+//  Derived shades of the Ryuuko orange:
+//    ember-deep #6a5345   (tab hover)
+//    ember-mid  #8a6754   (selected rows)
+//
+//  blue       → inactive pane frames
+//  sage       → success, hints, secondary accents
+//  ember      → ACTIVE pane frame + mode highlight + selected tab
+//  ember      → all bottom-bar labels (NORMAL, tab names, hints)
+//  ember-mid  → selected rows in lists / tables
+//  bar background stays the normal background
+// ─────────────────────────────────────────────────────────────────────────────
+
+themes {
+    ryuuko {
+        text_unselected {
+            base 177 138 115
+            background 44 57 65
+            emphasis_0 177 138 115
+            emphasis_1 136 178 172
+            emphasis_2 177 138 115
+            emphasis_3 177 169 144
+        }
+        text_selected {
+            base 236 236 236
+            background 93 112 121
+            emphasis_0 136 178 172
+            emphasis_1 177 138 115
+            emphasis_2 236 236 236
+            emphasis_3 177 169 144
+        }
+        ribbon_selected {
+            base 44 57 65
+            background 177 138 115
+            emphasis_0 44 57 65
+            emphasis_1 236 236 236
+            emphasis_2 44 57 65
+            emphasis_3 236 236 236
+        }
+        ribbon_unselected {
+            base 177 138 115
+            background 44 57 65
+            emphasis_0 177 138 115
+            emphasis_1 106 83 69
+            emphasis_2 44 57 65
+            emphasis_3 236 236 236
+        }
+        table_title {
+            base 44 57 65
+            background 106 142 149
+            emphasis_0 177 138 115
+            emphasis_1 44 57 65
+            emphasis_2 136 178 172
+            emphasis_3 236 236 236
+        }
+        table_cell_unselected {
+            base 236 236 236
+            background 44 57 65
+            emphasis_0 177 138 115
+            emphasis_1 136 178 172
+            emphasis_2 106 142 149
+            emphasis_3 177 169 144
+        }
+        table_cell_selected {
+            base 236 236 236
+            background 138 103 84
+            emphasis_0 236 236 236
+            emphasis_1 136 178 172
+            emphasis_2 93 112 121
+            emphasis_3 177 138 115
+        }
+        list_unselected {
+            base 236 236 236
+            background 44 57 65
+            emphasis_0 177 138 115
+            emphasis_1 136 178 172
+            emphasis_2 106 142 149
+            emphasis_3 177 169 144
+        }
+        list_selected {
+            base 236 236 236
+            background 138 103 84
+            emphasis_0 236 236 236
+            emphasis_1 136 178 172
+            emphasis_2 93 112 121
+            emphasis_3 177 138 115
+        }
+        frame_unselected {
+            base 106 142 149
+            background 44 57 65
+            emphasis_0 177 138 115
+            emphasis_1 136 178 172
+            emphasis_2 93 112 121
+            emphasis_3 236 236 236
+        }
+        frame_selected {
+            base 177 138 115
+            background 44 57 65
+            emphasis_0 236 236 236
+            emphasis_1 136 178 172
+            emphasis_2 106 142 149
+            emphasis_3 44 57 65
+        }
+        frame_highlight {
+            base 177 138 115
+            background 44 57 65
+            emphasis_0 236 236 236
+            emphasis_1 136 178 172
+            emphasis_2 106 142 149
+            emphasis_3 44 57 65
+        }
+        exit_code_success {
+            base 136 178 172
+            background 44 57 65
+            emphasis_0 102 144 125
+            emphasis_1 236 236 236
+            emphasis_2 106 142 149
+            emphasis_3 177 138 115
+        }
+        exit_code_error {
+            base 134 95 91
+            background 44 57 65
+            emphasis_0 177 138 115
+            emphasis_1 236 236 236
+            emphasis_2 177 138 115
+            emphasis_3 93 112 121
+        }
+        multiplayer_user_colors {
+            player_1 106 142 149
+            player_2 136 178 172
+            player_3 177 138 115
+            player_4 177 169 144
+            player_5 102 144 125
+            player_6 134 95 91
+            player_7 93 112 121
+            player_8 177 169 144
+            player_9 236 236 236
+            player_10 106 83 69
+        }
+    }
+}

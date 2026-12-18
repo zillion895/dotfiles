@@ -1,0 +1,81 @@
+#$schema = "https://yazi-rs.github.io/schemas/keymap.json"
+
+[mgr]
+prepend_keymap = [
+	# Space leader, matching Neovim (<leader> = Space)
+	{ on = [ "<Space>", "f", "n" ], run = "create",       desc = "New file" },
+	{ on = [ "<Space>", "f", "N" ], run = "create --dir", desc = "New folder" },
+
+	# Space is now the leader, so keep quick-select on <C-Space>
+	{ on = "<C-Space>", run = [ "toggle", "arrow 1" ], desc = "Toggle selection state" },
+
+	# Core movement: h stays put, n/e/i replace j/k/l
+	{ on = "n", run = "arrow next", desc = "Next file (down)" },
+	{ on = "e", run = "arrow prev", desc = "Previous file (up)" },
+	{ on = "i", run = "enter",      desc = "Enter the child directory (right)" },
+
+	# History: L goes back to the previous directory (like Neovim's l = undo).
+	# Forward moves to <C-l> so it isn't lost.
+	{ on = "L",     run = "back",    desc = "Back to previous directory" },
+	{ on = "<C-l>", run = "forward", desc = "Forward to next directory" },
+
+	# Seek in preview pane (was Shift+J / Shift+K)
+	{ on = "N", run = "seek 5",  desc = "Seek down in preview" },
+	{ on = "E", run = "seek -5", desc = "Seek up in preview" },
+
+	# n/N are now taken above, so move "find next/prev" here instead
+	{ on = "k", run = "find_arrow",            desc = "Next found" },
+	{ on = "m", run = "find_arrow --previous", desc = "Previous found" },
+  #split-tabs
+  { on = "?", run = "plugin split-tabs spl_toggle", desc = "Split-tabs: toggle split tabs mode" },
+    { on = "<Tab>", run = "plugin split-tabs spl_switch_tab", desc = "Split-tabs: switch to the other pane" },
+    { on = "Y", run = [ "escape --visual", "plugin split-tabs spl_copy" ], desc = "Split-tabs: copy to the other pane" },
+    { on = "X", run = [ "escape --visual", "plugin split-tabs spl_move" ], desc = "Split-tabs: move to the other pane" },
+    { on = "P", run = "plugin split-tabs spl_preview", desc = "Split-tabs: toggle preview pane" },
+]
+
+[input]
+prepend_keymap = [
+	# Modal input: keybindings only fire in normal mode; insert mode types
+	# text, so a `zm` chord cannot be intercepted while inserting. Use
+	# <Esc>, <C-[>, or the <C-g> binding below to go back to normal.
+	{ on = "l", run = "undo", desc = "Undo" },
+	{ on = "<C-g>", run = "escape", desc = "Back to normal mode" },
+]
+
+[tasks]
+prepend_keymap = [
+	{ on = "n", run = "arrow next", desc = "Next task" },
+	{ on = "e", run = "arrow prev", desc = "Previous task" },
+]
+
+[spot]
+prepend_keymap = [
+	{ on = "n", run = "arrow next", desc = "Next line" },
+	{ on = "e", run = "arrow prev", desc = "Previous line" },
+	{ on = "i", run = "swipe next", desc = "Swipe to next file" },
+]
+
+[pick]
+prepend_keymap = [
+	{ on = "n", run = "arrow next", desc = "Next option" },
+	{ on = "e", run = "arrow prev", desc = "Previous option" },
+]
+
+[confirm]
+prepend_keymap = [
+	{ on = "n", run = "arrow next", desc = "Next line" },
+	{ on = "e", run = "arrow prev", desc = "Previous line" },
+]
+
+[cmp]
+prepend_keymap = [
+	{ on = "<A-n>", run = "arrow next", desc = "Next item" },
+	{ on = "<A-e>", run = "arrow prev", desc = "Previous item" },
+]
+
+[help]
+prepend_keymap = [
+	{ on = "n", run = "arrow next", desc = "Next line" },
+	{ on = "e", run = "arrow prev", desc = "Previous line" },
+]

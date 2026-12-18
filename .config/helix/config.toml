@@ -1,0 +1,195 @@
+# ~/.config/helix/config.toml
+#
+# Rice: Everforest Dark (darkened hard), Colemak movement (h n e i), and as
+# much nvim/Zed parity as Helix supports.
+#
+#   Space h h   cheatsheet        Space h c   this file
+#   Space h l   languages.toml    Space h r   reload config
+#   Space h t   :tutor
+#
+# Keymap notes
+#   - h/n/e/i = left/down/up/right (Colemak), same as nvim and Zed.
+#   - u/U = insert / insert at line start; l/L = undo / redo.
+#   - H/I = previous / next buffer.
+#   - J/K were displaced by word-end/search, so join/keep moved to A-j/A-k.
+#   - Helix has no marks (nvim `;`/`'`) and no "move line" command (nvim
+#     S-n/S-e). Use Ctrl-s + Space j (jumplist) for marks instead.
+#   - Leave insert with Esc: Helix keymaps are single keys, so nvim's `zm`
+#     escape cannot be bound.
+
+theme = "everforest-dark-rice"
+
+[editor]
+line-number = "relative"
+cursorline = false
+bufferline = "multiple"
+color-modes = true
+rulers = [80, 120]
+text-width = 100
+scrolloff = 6
+mouse = true
+auto-format = true
+# Keep Markdown hard breaks (two trailing spaces) intact.
+trim-trailing-whitespace = false
+insert-final-newline = true
+default-line-ending = "lf"
+popup-border = "all"
+indent-heuristic = "hybrid"
+true-color = true
+undercurl = true
+end-of-line-diagnostics = "hint"
+
+[editor.cursor-shape]
+normal = "block"
+insert = "bar"
+select = "underline"
+
+[editor.statusline]
+left = ["mode", "spinner", "file-name", "file-modification-indicator"]
+center = []
+right = ["version-control", "diagnostics", "selections", "position", "file-type"]
+separator = "│"
+mode.normal = "NORMAL"
+mode.insert = "INSERT"
+mode.select = "SELECT"
+diagnostics = ["error", "warning"]
+
+[editor.gutters]
+layout = ["diff", "diagnostics", "spacer", "line-numbers", "spacer"]
+
+[editor.gutters.line-numbers]
+min-width = 3
+
+[editor.indent-guides]
+render = true
+character = "╎"
+skip-levels = 1
+
+# Soft wrap is off for code; languages.toml turns it on for prose.
+[editor.soft-wrap]
+enable = false
+max-wrap = 20
+wrap-indicator = "↪ "
+wrap-at-text-width = true
+
+[editor.inline-diagnostics]
+cursor-line = "warning"
+other-lines = "disable"
+prefix-len = 1
+max-wrap = 20
+
+[editor.lsp]
+display-inlay-hints = false
+display-messages = true
+auto-signature-help = true
+display-color-swatches = true
+
+[editor.search]
+smart-case = true
+wrap-around = true
+
+[editor.file-picker]
+hidden = false
+git-ignore = true
+
+# ── Normal mode ─────────────────────────────────────────────────────────────
+[keys.normal]
+# movement: h n e i (same as nvim/Zed)
+h = "move_char_left"
+n = "move_visual_line_down"
+e = "move_visual_line_up"
+i = "move_char_right"
+
+# displaced commands
+j = "move_next_word_end"
+J = "move_next_long_word_end"
+k = "search_next"
+K = "search_prev"
+u = "insert_mode"
+U = "insert_at_line_start"
+l = "undo"
+L = "redo"
+H = "goto_previous_buffer"
+I = "goto_next_buffer"
+o = "open_below"
+O = "open_above"
+
+# J/K used to be join/keep selections, so they moved to Alt
+A-j = "join_selections"
+A-k = "keep_selections"
+
+# ── Select mode ─────────────────────────────────────────────────────────────
+[keys.select]
+h = "extend_char_left"
+n = "extend_visual_line_down"
+e = "extend_visual_line_up"
+i = "extend_char_right"
+k = "extend_search_next"
+K = "extend_search_prev"
+j = "extend_next_word_end"
+J = "extend_next_long_word_end"
+
+# ── Window navigation (Ctrl-w, then direction) ──────────────────────────────
+# j/k/l stay as QWERTY aliases so the stock Helix muscle memory still works.
+[keys.normal.C-w]
+h = "jump_view_left"
+n = "jump_view_down"
+e = "jump_view_up"
+i = "jump_view_right"
+j = "jump_view_down"
+k = "jump_view_up"
+l = "jump_view_right"
+v = "vsplit"
+s = "hsplit"
+q = "wclose"
+o = "wonly"
+
+# ── Space leader: windows ───────────────────────────────────────────────────
+[keys.normal.space.w]
+h = "jump_view_left"
+n = "jump_view_down"
+e = "jump_view_up"
+i = "jump_view_right"
+j = "jump_view_down"
+k = "jump_view_up"
+l = "jump_view_right"
+v = "vsplit"
+s = "hsplit"
+q = "wclose"
+o = "wonly"
+
+# ── Space leader: help / config ─────────────────────────────────────────────
+[keys.normal.space.h]
+h = ":vsplit ~/.config/helix/cheatsheet.md"
+c = ":open ~/.config/helix/config.toml"
+l = ":open ~/.config/helix/languages.toml"
+r = ":config-reload"
+t = ":tutor"
+
+# ── Space leader: quit / write / close buffer ───────────────────────────────
+[keys.normal.space.q]
+q = ":quit"
+Q = ":quit!"
+a = ":quit-all"
+A = ":quit-all!"
+w = ":write"
+b = ":buffer-close"
+B = ":buffer-close!"
+o = ":buffer-close-others"
+
+# ── Space leader: LSP aliases (LazyVim-style) ───────────────────────────────
+# Stock Helix keys (Space a/r/k/c, gd/gr/gy/gi, ]d/[d, =) still work.
+[keys.normal.space.l]
+a = "code_action"
+r = "rename_symbol"
+f = "format_selections"
+h = "hover"
+d = "goto_definition"
+D = "goto_declaration"
+y = "goto_type_definition"
+i = "goto_implementation"
+R = "goto_reference"
+s = "symbol_picker"
+S = "workspace_symbol_picker"
+n = "goto_next_diag"
+p = "goto_prev_diag"

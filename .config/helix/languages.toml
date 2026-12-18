@@ -1,0 +1,47 @@
+# ~/.config/helix/languages.toml
+#
+# Only tools that are actually installed are wired up. Mason's binaries live
+# under ~/.local/share/nvim/mason/bin, which is not on PATH, so they are
+# referenced by absolute path. System clangd / clang-format are on PATH.
+
+# ── Lua ─────────────────────────────────────────────────────────────────────
+[language-server.lua-language-server]
+command = "/home/zillion895/.local/share/nvim/mason/bin/lua-language-server"
+
+[[language]]
+name = "lua"
+formatter = { command = "/home/zillion895/.local/share/nvim/mason/bin/stylua", args = ["-"] }
+auto-format = true
+
+# ── Shell ───────────────────────────────────────────────────────────────────
+[[language]]
+name = "bash"
+formatter = { command = "/home/zillion895/.local/share/nvim/mason/bin/shfmt" }
+auto-format = true
+
+# ── C / C++ ─────────────────────────────────────────────────────────────────
+[[language]]
+name = "c"
+formatter = { command = "clang-format" }
+auto-format = true
+
+[[language]]
+name = "cpp"
+formatter = { command = "clang-format" }
+auto-format = true
+
+# ── Prose: soft-wrap only where it helps ────────────────────────────────────
+[[language]]
+name = "markdown"
+text-width = 100
+soft-wrap = { enable = true, wrap-at-text-width = true, max-wrap = 20, wrap-indicator = "↪ " }
+
+[[language]]
+name = "git-commit"
+text-width = 72
+soft-wrap = { enable = true, wrap-at-text-width = true, max-wrap = 20, wrap-indicator = "↪ " }
+
+[[language]]
+name = "rst"
+text-width = 100
+soft-wrap = { enable = true, wrap-at-text-width = true, max-wrap = 20, wrap-indicator = "↪ " }

@@ -1,0 +1,196 @@
+# Everforest Dark Rice
+# Mirrors ~/.config/nvim/lua/plugins/colorscheme.lua (everforest "hard", with
+# every background pulled ~10 points darker) and Zed's Everforest Dark Hard
+# overrides. Palette values are copied from vim.g.everforest_colors_override.
+
+"type" = "yellow"
+"type.builtin" = { fg = "yellow", modifiers = ["italic"] }
+"type.enum" = "yellow"
+"type.enum.variant" = "aqua"
+"constant" = "fg"
+"constant.builtin" = { fg = "purple", modifiers = ["italic"] }
+"constant.builtin.boolean" = "purple"
+"constant.numeric" = "purple"
+"constant.character.escape" = "green"
+"string" = "aqua"
+"string.regexp" = "green"
+"string.special" = "yellow"
+"string.special.url" = { fg = "blue", underline = { style = "line" } }
+"comment" = { fg = "grey1", modifiers = ["italic"] }
+"comment.line.documentation" = { fg = "grey1", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "grey1", modifiers = ["italic"] }
+"variable" = "fg"
+"variable.builtin" = { fg = "purple", modifiers = ["italic"] }
+"variable.parameter" = "fg"
+"variable.other.member" = "blue"
+"label" = "orange"
+"punctuation" = "grey2"
+"punctuation.delimiter" = "grey1"
+"punctuation.bracket" = "fg"
+"punctuation.special" = "blue"
+"keyword" = "red"
+"keyword.control" = "red"
+"keyword.control.conditional" = "red"
+"keyword.control.repeat" = "red"
+"keyword.control.import" = "red"
+"keyword.control.return" = "red"
+"keyword.control.exception" = "red"
+"keyword.function" = "red"
+"keyword.operator" = "orange"
+"keyword.directive" = "purple"
+"keyword.storage" = "red"
+"keyword.storage.type" = "red"
+"keyword.storage.modifier" = "red"
+"operator" = "orange"
+"function" = "green"
+"function.builtin" = { fg = "green", modifiers = ["italic"] }
+"function.macro" = "green"
+"function.method" = "green"
+"constructor" = "green"
+"tag" = "orange"
+"tag.builtin" = "red"
+"namespace" = { fg = "yellow", modifiers = ["italic"] }
+"attribute" = { fg = "purple", modifiers = ["italic"] }
+"module" = "yellow"
+"special" = "blue"
+"embedded" = "purple"
+
+"markup.heading.marker" = "grey1"
+"markup.heading.1" = { fg = "red", modifiers = ["bold"] }
+"markup.heading.2" = { fg = "orange", modifiers = ["bold"] }
+"markup.heading.3" = { fg = "yellow", modifiers = ["bold"] }
+"markup.heading.4" = { fg = "green", modifiers = ["bold"] }
+"markup.heading.5" = { fg = "blue", modifiers = ["bold"] }
+"markup.heading.6" = { fg = "purple", modifiers = ["bold"] }
+"markup.list" = "red"
+"markup.list.checked" = "green"
+"markup.list.unchecked" = "grey0"
+"markup.bold" = { modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "blue", underline = { style = "line" } }
+"markup.link.label" = "orange"
+"markup.link.text" = "purple"
+"markup.quote" = "grey1"
+"markup.raw.inline" = "green"
+"markup.raw.block" = "aqua"
+
+"diff.plus" = "green"
+"diff.plus.gutter" = "green"
+"diff.delta" = "blue"
+"diff.delta.gutter" = "blue"
+"diff.delta.conflict" = "red"
+"diff.delta.moved" = "blue"
+"diff.minus" = "red"
+"diff.minus.gutter" = "red"
+
+"ui.background" = { bg = "bg0" }
+"ui.background.separator" = "bg4"
+"ui.cursor" = { fg = "bg0", bg = "grey2" }
+"ui.cursor.normal" = { fg = "bg0", bg = "grey2" }
+"ui.cursor.primary" = { fg = "bg0", bg = "fg" }
+"ui.cursor.primary.normal" = { fg = "bg0", bg = "fg" }
+"ui.cursor.insert" = { fg = "green" }
+"ui.cursor.primary.insert" = { fg = "green" }
+"ui.cursor.select" = { fg = "blue" }
+"ui.cursor.primary.select" = { fg = "blue" }
+"ui.cursor.match" = { fg = "orange", bg = "bg_yellow" }
+"ui.cursorline.primary" = { bg = "bg1" }
+"ui.cursorline.secondary" = { bg = "bg2" }
+"ui.cursorcolumn.primary" = { bg = "bg1" }
+"ui.cursorcolumn.secondary" = { bg = "bg2" }
+"ui.debug.breakpoint" = { fg = "red", modifiers = ["bold"] }
+"ui.debug.active" = { bg = "bg_yellow" }
+"ui.gutter" = { bg = "bg0" }
+"ui.gutter.selected" = { bg = "bg1" }
+"ui.linenr" = "grey0"
+"ui.linenr.selected" = { fg = "grey2", modifiers = ["bold"] }
+"ui.statusline" = { fg = "grey2", bg = "bg1" }
+"ui.statusline.inactive" = { fg = "grey0", bg = "bg_dim" }
+"ui.statusline.normal" = { fg = "bg0", bg = "statusline1", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg0", bg = "statusline2", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg0", bg = "blue", modifiers = ["bold"] }
+"ui.statusline.separator" = { fg = "grey0" }
+"ui.bufferline" = { fg = "grey1", bg = "bg_dim" }
+"ui.bufferline.active" = { fg = "green", bg = "bg1", modifiers = ["bold"] }
+"ui.bufferline.background" = { bg = "bg_dim" }
+"ui.popup" = { fg = "grey2", bg = "bg2" }
+"ui.popup.info" = { fg = "fg", bg = "bg2" }
+"ui.picker.header" = { fg = "grey2", modifiers = ["bold"] }
+"ui.picker.header.column" = { fg = "grey2", modifiers = ["bold"] }
+"ui.picker.header.column.active" = { fg = "green", modifiers = ["bold"] }
+"ui.window" = { fg = "bg4", bg = "bg_dim" }
+"ui.help" = { fg = "fg", bg = "bg2" }
+"ui.text" = "fg"
+"ui.text.focus" = { fg = "fg", modifiers = ["bold"] }
+"ui.text.inactive" = "grey1"
+"ui.text.info" = "blue"
+"ui.text.directory" = "green"
+"ui.text.symlink" = "aqua"
+"ui.menu" = { fg = "fg", bg = "bg2" }
+"ui.menu.selected" = { fg = "bg0", bg = "green", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "grey0", bg = "bg1" }
+"ui.selection" = { bg = "bg2" }
+"ui.selection.primary" = { bg = "bg_visual" }
+"ui.highlight" = { bg = "bg1" }
+"ui.highlight.frameline" = { bg = "bg_yellow" }
+"ui.virtual.ruler" = { bg = "bg1" }
+"ui.virtual.whitespace" = { fg = "bg4" }
+"ui.virtual.indent-guide" = { fg = "bg3" }
+"ui.virtual.inlay-hint" = { fg = "grey0", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.parameter" = { fg = "grey0", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.type" = { fg = "grey0", modifiers = ["italic"] }
+"ui.virtual.wrap" = { fg = "grey0" }
+"ui.virtual.jump-label" = { fg = "orange", modifiers = ["bold"] }
+
+"hint" = "green"
+"info" = "blue"
+"warning" = "yellow"
+"error" = "red"
+
+"diagnostic" = { underline = { color = "grey2", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "green", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+"hint.diagnostic.inline" = { fg = "green" }
+"info.diagnostic.inline" = { fg = "blue" }
+"warning.diagnostic.inline" = { fg = "yellow" }
+"error.diagnostic.inline" = { fg = "red" }
+
+"tabstop" = { fg = "bg0", bg = "yellow", modifiers = ["bold"] }
+
+[palette]
+
+bg_dim = "#14191c"
+bg0 = "#1d2429"
+bg1 = "#242e32"
+bg2 = "#2d373b"
+bg3 = "#374146"
+bg4 = "#3f474c"
+bg5 = "#45514e"
+bg_visual = "#422d39"
+bg_red = "#3f3136"
+bg_yellow = "#3b3a32"
+bg_green = "#323e37"
+bg_blue = "#2e414b"
+bg_purple = "#3c353e"
+
+fg = "#d3c6aa"
+red = "#e67e80"
+orange = "#e69875"
+yellow = "#dbbc7f"
+green = "#a7c080"
+aqua = "#83c092"
+blue = "#7fbbb3"
+purple = "#d699b6"
+
+grey0 = "#7a8478"
+grey1 = "#859289"
+grey2 = "#9da9a0"
+
+statusline1 = "#a7c080"
+statusline2 = "#d3c6aa"
+statusline3 = "#e67e80"

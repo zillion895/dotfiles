@@ -1,0 +1,162 @@
+/**
+ * noctalia-sunset.rasi
+ * A rofi theme styled after Noctalia Shell's launcher:
+ * centered card, rounded corners, soft shadow, pill search bar.
+ * Palette: sunset oranges + lavender on a warm dark base.
+ *
+ * Usage:
+ *   rofi -show drun -theme ~/.config/rofi/noctalia-sunset.rasi
+ *
+ * Install:
+ *   mkdir -p ~/.config/rofi
+ *   cp noctalia-sunset.rasi ~/.config/rofi/
+ */
+
+* {
+    /* --- Sunset palette --- */
+    base-bg:        #1c1620e6;   /* warm plum-charcoal, ~90% opacity */
+    surface:        #251c2ae6;   /* slightly lighter card surface */
+    surface-alt:    #2f2436cc;   /* hover / alt row surface */
+
+    orange:         #f0954f;     /* primary accent — sunset orange */
+    orange-soft:    #f0954f33;   /* orange at low opacity, for selection bg */
+    peach:          #f5b787;     /* secondary warm accent */
+
+    lavender:       #b6a0d6;     /* secondary accent */
+    lavender-soft:  #b6a0d633;
+
+    text:           #ede4f0;     /* primary text, soft lavender-white */
+    text-dim:       #b8aac2;     /* placeholder / secondary text */
+    text-muted:     #8a7d94;
+
+    danger:         #e8735a;
+
+    transparent:    #00000000;
+
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    transparency:                  "real";
+    background-color:              @transparent;
+    text-color:                    @text;
+    width:                         600px;
+    location:                      center;
+    anchor:                        center;
+    x-offset:                      0px;
+    y-offset:                      -40px;
+    border-radius:                 22px;
+    border:                        2px;
+    border-color:                  @orange-soft;
+    padding:                       0px;
+}
+
+mainbox {
+    background-color:              @base-bg;
+    border-radius:                 22px;
+    padding:                       18px;
+    spacing:                       14px;
+    children:                      [ inputbar, listview ];
+}
+
+/* ---- Search / pill input bar, Noctalia-style ---- */
+inputbar {
+    background-color:              @surface;
+    border-radius:                 16px;
+    padding:                       12px 16px;
+    spacing:                       10px;
+    children:                      [ prompt, entry ];
+}
+
+prompt {
+    background-color:              @transparent;
+    text-color:                    @orange;
+    font:                          "JetBrainsMono Nerd Font 12";
+}
+
+entry {
+    background-color:              @transparent;
+    text-color:                    @text;
+    placeholder:                   "Search apps…";
+    placeholder-color:             @text-muted;
+    cursor:                        text;
+}
+
+/* ---- Results list ---- */
+listview {
+    background-color:              @transparent;
+    columns:                       1;
+    lines:                         8;
+    spacing:                       4px;
+    cycle:                         true;
+    dynamic:                       true;
+    scrollbar:                     false;
+    fixed-height:                  false;
+}
+
+element {
+    background-color:              @transparent;
+    text-color:                    @text-dim;
+    orientation:                   horizontal;
+    border-radius:                 14px;
+    padding:                       10px 12px;
+    spacing:                       10px;
+}
+
+element normal.normal {
+    background-color:              @transparent;
+    text-color:                    @text-dim;
+}
+
+element alternate.normal {
+    background-color:              @transparent;
+    text-color:                    @text-dim;
+}
+
+element selected.normal {
+    background-color:              @orange-soft;
+    text-color:                    @text;
+    border:                        0px 0px 0px 3px;
+    border-color:                  @orange;
+}
+
+element selected.active {
+    background-color:              @lavender-soft;
+    text-color:                    @text;
+    border:                        0px 0px 0px 3px;
+    border-color:                  @lavender;
+}
+
+element-icon {
+    size:                          26px;
+    background-color:              @transparent;
+    vertical-align:                0.5;
+    horizontal-align:              0.5;
+}
+
+element-text {
+    background-color:              @transparent;
+    text-color:                    inherit;
+    vertical-align:                0.5;
+    horizontal-align:              0.0;
+}
+
+/* ---- Message / error styling ---- */
+message {
+    background-color:              @surface-alt;
+    border-radius:                 12px;
+    padding:                       8px 12px;
+    margin:                        0px 0px 8px 0px;
+}
+
+textbox {
+    background-color:              @transparent;
+    text-color:                    @peach;
+}
+
+error-message {
+    background-color:              @surface;
+    text-color:                    @danger;
+    border-radius:                 12px;
+    padding:                       12px;
+}

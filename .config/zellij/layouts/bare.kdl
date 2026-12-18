@@ -1,0 +1,9 @@
+// Minimal rice: one pane + one bottom compact bar (Alt l → layout-manager)
+layout {
+    pane
+    pane size=1 borderless=true {
+        plugin location="zellij:compact-bar" {
+            tooltip "F1"
+        }
+    }
+}

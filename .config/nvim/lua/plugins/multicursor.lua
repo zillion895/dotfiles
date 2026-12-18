@@ -1,0 +1,146 @@
+-- -- Multiple cursors, VSCode-style.
+-- -- Keymaps avoid the Colemak movement keys and the <C-h/n/e/i> window maps.
+-- -- They are declared in `keys` (instead of `config`) so LazyVim's own keymaps,
+-- -- which load on VeryLazy, don't overwrite <Up>/<Down>.
+-- return {
+--   {
+--     "jake-stewart/multicursor.nvim",
+--     branch = "1.0",
+--     keys = {
+--       {
+--         "<Up>",
+--         function()
+--           require("multicursor-nvim").lineAddCursor(-1)
+--         end,
+--         mode = { "n", "x" },
+--         desc = "Add cursor above",
+--       },
+--       {
+--         "<Down>",
+--         function()
+--           require("multicursor-nvim").lineAddCursor(1)
+--         end,
+--         mode = { "n", "x" },
+--         desc = "Add cursor below",
+--       },
+--
+--       -- Add a cursor at the next/previous match of the word or selection.
+--       {
+--         "<leader>mn",
+--         function()
+--           require("multicursor-nvim").matchAddCursor(1)
+--         end,
+--         mode = { "n", "x" },
+--         desc = "Add cursor at next match",
+--       },
+--       {
+--         "<leader>mN",
+--         function()
+--           require("multicursor-nvim").matchAddCursor(-1)
+--         end,
+--         mode = { "n", "x" },
+--         desc = "Add cursor at previous match",
+--       },
+--       {
+--         "<leader>ms",
+--         function()
+--           require("multicursor-nvim").matchSkipCursor(1)
+--         end,
+--         mode = { "n", "x" },
+--         desc = "Skip to next match",
+--       },
+--       {
+--         "<leader>mS",
+--         function()
+--           require("multicursor-nvim").matchSkipCursor(-1)
+--         end,
+--         mode = { "n", "x" },
+--         desc = "Skip to previous match",
+--       },
+--       {
+--         "<leader>mA",
+--         function()
+--           require("multicursor-nvim").matchAllAddCursors()
+--         end,
+--         mode = { "n", "x" },
+--         desc = "Add cursor at all matches",
+--       },
+--
+--       -- Operator: <leader>ma + motion/object, e.g. <leader>maip for a paragraph.
+--       {
+--         "<leader>ma",
+--         function()
+--           require("multicursor-nvim").addCursorOperator()
+--         end,
+--         mode = { "n", "x" },
+--         desc = "Add cursors with operator",
+--       },
+--       {
+--         "<leader>mc",
+--         function()
+--           require("multicursor-nvim").clearCursors()
+--         end,
+--         mode = { "n", "x" },
+--         desc = "Clear cursors",
+--       },
+--
+--       -- Mouse: Ctrl+click adds/removes a cursor.
+--       {
+--         "<C-LeftMouse>",
+--         function()
+--           require("multicursor-nvim").handleMouse()
+--         end,
+--         mode = "n",
+--         desc = "Add/remove cursor",
+--       },
+--       {
+--         "<C-LeftDrag>",
+--         function()
+--           require("multicursor-nvim").handleMouseDrag()
+--         end,
+--         mode = "n",
+--         desc = "Drag cursors",
+--       },
+--       {
+--         "<C-LeftRelease>",
+--         function()
+--           require("multicursor-nvim").handleMouseRelease()
+--         end,
+--         mode = "n",
+--         desc = "Finish cursor drag",
+--       },
+--     },
+--     config = function()
+--       local mc = require("multicursor-nvim")
+--       mc.setup()
+--
+--       -- These only apply while multiple cursors are active.
+--       mc.addKeymapLayer(function(layerSet)
+--         layerSet({ "n", "x" }, "<left>", mc.prevCursor, { desc = "Previous cursor" })
+--         layerSet({ "n", "x" }, "<right>", mc.nextCursor, { desc = "Next cursor" })
+--         layerSet({ "n", "x" }, "<leader>mx", mc.deleteCursor, { desc = "Delete cursor" })
+--         layerSet("n", "<esc>", function()
+--           if not mc.cursorsEnabled() then
+--             mc.enableCursors()
+--           else
+--             mc.clearCursors()
+--           end
+--         end, { desc = "Clear cursors" })
+--       end)
+--
+--       local hl = vim.api.nvim_set_hl
+--       hl(0, "MultiCursorCursor", { reverse = true })
+--       hl(0, "MultiCursorVisual", { link = "Visual" })
+--       hl(0, "MultiCursorSign", { link = "SignColumn" })
+--       hl(0, "MultiCursorMatchPreview", { link = "Search" })
+--       hl(0, "MultiCursorDisabledCursor", { reverse = true })
+--       hl(0, "MultiCursorDisabledVisual", { link = "Visual" })
+--       hl(0, "MultiCursorDisabledSign", { link = "SignColumn" })
+--     end,
+--   },
+-- }
+
+-- The whole spec above is disabled (commented out). Returning an empty table
+-- keeps LazyVim's `{ import = "plugins" }` from failing with
+-- "Invalid spec module: plugins.multicursor".
+return {}

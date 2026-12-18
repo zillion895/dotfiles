@@ -1,0 +1,490 @@
+[accessibility]
+ui_scale = 1.0500000081956387
+
+[audio]
+spectrum_frame_rate = 30
+
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    background_opacity = 0.57999998703598976
+    border = "surface_container"
+    border_width = 1.0
+    center = [ "clock", "screenshot" ]
+    compositor_blur = false
+    contact_shadow = true
+    end = [
+        "cat",
+        "bar_2",
+        "media",
+        "tray",
+        "bar",
+        "notifications",
+        "clipboard",
+        "group:g1",
+        "control-center",
+        "keyboard_layout"
+    ]
+    margin_edge = 3
+    radius = 10
+    scale = 1.300000011920929
+    start = [ "keybinds_2", "launcher", "wallpaper", "workspaces", "power_profile", "battery" ]
+    thickness = 26
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "session" ]
+        opacity = 1.0
+        padding = 6.0
+
+[brightness]
+enable_ddcutil = true
+minimum_brightness = 0.059999998658895493
+
+[calendar]
+event_date_format = "%A %e %b"
+event_time_format = """%I:%M %p
+"""
+refresh_minutes = 30
+
+    [calendar.account.canvas]
+    color = ""
+
+    [calendar.account.personal]
+    name = "canvas"
+    server_url = "https://snow.instructure.com/feeds/calendars/user_k99QBWRB4XGc5FZ366LsyT390pBOEiKWqIw9WaAh.ics"
+    type = "ics"
+
+    [calendar.account.personal_google]
+    name = "googlecal"
+    type = "google"
+
+[control_center]
+width = 950
+
+    [control_center.calendar]
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000002", "desktop-widget-0000000000000003" ]
+
+    [desktop_widgets.grid]
+    cell_size = 8
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 272.0
+    box_width = 1600.0
+    cx = 816.0
+    cy = 860.0
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        bands = 28
+        centered = false
+        mirrored = true
+        reversed = false
+        show_when_idle = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 64.0
+    box_width = 160.0
+    cx = 800.0
+    cy = 772.0
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = false
+        clock_style = "digital"
+        color = "primary"
+        font_family = "FreeMono"
+        format = "{:%H:%M}"
+        shadow = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1280.0
+    cy = 961.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        color = "on_primary_container"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000005]
+    box_height = 448.0
+    box_width = 2544.0
+    cx = 1280.0
+    cy = 1208.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
+        background = false
+        background_color = "surface"
+        background_opacity = 0.0
+        background_padding = 10
+        background_radius = 12
+        bands = 32
+        centered = false
+        color_1 = "primary"
+        color_2 = "primary"
+        mirrored = true
+        reversed = false
+        show_when_idle = true
+
+[dock]
+background_opacity = 0.41999999061226845
+border_width = 1.5
+compositor_blur = false
+cross_axis_padding = 0
+enabled = true
+icon_size = 35
+item_spacing = 8
+magnification_scale = 1.5500000081956387
+main_axis_padding = 13
+margin_edge = 10
+pinned = [ "zen", "discord", "steam", "luciole" ]
+reserve_space = false
+show_dots = true
+smart_auto_hide = true
+
+[location]
+auto_locate = true
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@Unknown-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000004"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1920.0
+    cy = 1978.0
+    output = "HDMI-A-1"
+    placement_height = 2160.0
+    placement_width = 3840.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@Unknown-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1418.0
+    output = "Unknown-1"
+    placement_height = 1600.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@Unknown-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 800.0
+    cy = 561.0
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = false
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 800.0
+    cy = 290.5
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
+    box_height = 48.0
+    box_width = 272.0
+    cx = 800.0
+    cy = 484.0
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
+        background = false
+        bands = 12
+        show_when_idle = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1403.6500244140625
+    cy = 910.0
+    output = "eDP-1"
+    placement_height = 1000.0
+    placement_width = 1600.0
+    rotation = 0.0
+    type = "media_player"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        background = false
+
+[plugins]
+enabled = [
+    "azokyen/spotify-media",
+    "notfinaldev/spotify",
+    "dotnetrob/cat",
+    "raycursive/discord-voice",
+    "icefish/phone-connect",
+    "piero-93/battery-power-management",
+    "kenn/keybind-cheatsheet",
+    "nightwatch75/file-search",
+    "notfinaldev/web-search"
+]
+
+[shell]
+font_family = "AtkynsonMono Nerd Font"
+lang = "en"
+screen_time_enabled = true
+settings_window_translucent = true
+
+    [shell.animation]
+    speed = 0.45000000670552254
+
+    [shell.greeter_sync]
+    auto_sync = true
+
+    [shell.keyboard_layout.custom_labels]
+    "English (Colemak-DH)" = "Colmak-DH"
+
+    [shell.launcher]
+    categories = false
+    category_icons_only = true
+    compact = true
+    layout = "simple"
+    show_app_actions = true
+
+    [shell.panel]
+    launcher_position = "center"
+    session_placement = "floating"
+    session_position = "center"
+    transparency_mode = "glass"
+
+    [shell.screen_corners]
+    size = 34
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Everforest"
+custom_palette = "wp13196799-vib"
+mode = "dark"
+shell_mode = "dark"
+source = "community"
+wallpaper_scheme = "soft"
+
+    [theme.templates]
+    community_ids = [ "yazi" ]
+
+[wallpaper]
+directory = "/home/zillion895/media/images/wallpapers"
+
+    [wallpaper.default]
+    path = "/home/zillion895/media/images/wallpapers/forest civilization.jpg"
+
+    [wallpaper.last]
+    path = "/home/zillion895/media/images/wallpapers/forest civilization.jpg"
+
+    [wallpaper.monitors.DP-2]
+    path = "/home/zillion895/media/images/wallpapers/forest civilization.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/zillion895/media/images/wallpapers/forest civilization.jpg"
+
+[weather]
+effects = false
+unit = "imperial"
+
+[widget.audio_visualizer]
+bands = 17
+scale = 1.2
+show_when_idle = true
+width = 218
+
+[widget.bar]
+enabled = false
+type = "raycursive/discord-voice:bar"
+
+[widget.bar_2]
+capsule = true
+font_scale = 0.68999999999999995
+type = "azokyen/spotify-media:bar"
+
+[widget.cat]
+cat_size = 31
+enabled = false
+show_cpu_percent = true
+type = "dotnetrob/cat:cat"
+walk_threshold = 14
+
+[widget.clipboard]
+enabled = false
+
+[widget.clock]
+format = "{:%H:%M   %-m/%d}"
+
+[widget.control-center]
+glyph = "adjustments-filled"
+
+[widget.keybinds]
+type = "kenn/keybind-cheatsheet:keybinds"
+
+[widget.keybinds_2]
+type = "kenn/keybind-cheatsheet:keybinds"
+
+[widget.keyboard_layout]
+show_glyph = false
+show_tooltip = true
+
+[widget.launcher]
+enabled = false
+
+[widget.media]
+capsule = true
+enabled = false
+min_length = 82
+
+[widget.network]
+show_label = false
+
+[widget.notifications]
+enabled = false
+
+[widget.tray]
+enabled = false
+
+[widget.wallpaper]
+enabled = false
+
+[widget.widget]
+font_scale = 0.42000000000000004
+type = "piero-93/battery-power-management:widget"
